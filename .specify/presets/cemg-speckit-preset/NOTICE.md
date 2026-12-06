@@ -1,12 +1,17 @@
 # Origem e licenciamento
 
-Os arquivos `commands/speckit.*.md` preservam conteúdo do GitHub Spec Kit 1.1.3,
-com adendos CEMG e mudança da opcionalidade de testes no comando `tasks`.
-A licença original do Spec Kit acompanha o pacote em `LICENSE-SPEC-KIT.txt` e se
-aplica exclusivamente ao conteúdo original do upstream.
+Os arquivos commands/speckit.*.md contêm conteúdo originado do GitHub Spec Kit
+1.1.3 e adições CEMG. O conteúdo original do GitHub Spec Kit, Copyright
+GitHub, Inc., permanece sob a licença MIT reproduzida integralmente em
+LICENSE-SPEC-KIT.txt. Seus avisos e permissões devem ser preservados.
 
-As políticas, ferramentas, seções adicionadas e templates do `cemg-speckit-preset`
-são de autoria de **Carlos Wagner G. Bittencourt** e são regidos pela licença
-definida em `LICENSE.txt`: uso permitido, vedada a distribuição ou
-redistribuição por terceiros, fornecido "COMO ESTÁ" ("AS IS"), sem garantias e
-sem responsabilidade do autor por quaisquer danos.
+As contribuições originais de Carlos Wagner G. Bittencourt — incluindo
+políticas, ferramentas, templates e seções autorais acrescentadas aos
+comandos — são regidas por LICENSE.txt: uso gratuito com restrição de
+redistribuição, observadas as permissões expressas dessa licença.
+Nos arquivos mistos, essa restrição alcança somente as contribuições CEMG.
+Não restringe direitos concedidos pelos titulares do conteúdo de terceiros.
+
+As adições CEMG incluem a mudança da opcionalidade dos testes no comando
+tasks. Este preset é uma iniciativa independente; a referência ao GitHub
+Spec Kit não implica patrocínio, certificação ou endosso do GitHub.
