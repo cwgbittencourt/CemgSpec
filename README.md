@@ -1,3 +1,5 @@
+**Português** | [English](README.en.md)
+
 <div align="center">
 
 <img src="docs/assets/cemgspec-hero.svg" alt="CEMG Spec — Auditoria técnica e visão executiva de negócios com garantia 100% somente Leitura" width="100%" />
