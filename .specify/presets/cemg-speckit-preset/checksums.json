@@ -134,13 +134,13 @@
     },
     {
       "path": "LICENSE.txt",
-      "bytes": 2102,
-      "sha256": "49a870145a3fab769fa232b181e350b8f4a68e08429d413760ac6e59de94cf4a"
+      "bytes": 5270,
+      "sha256": "a1f11933748e3ed5411517f2a0fa9c87cdacdefa7839064c1ca95674f988e432"
     },
     {
       "path": "NOTICE.md",
-      "bytes": 692,
-      "sha256": "bf7e11a44d670bd5da36fed706dd663f58da2fcb471642b4203e809c40de8e59"
+      "bytes": 1001,
+      "sha256": "0fe3c7df4181eb3dcb91568be53ec3cc57051ba905c75e4f77245dfc326498ae"
     },
     {
       "path": "policies/EXECUCAO-REPRODUZIVEL.md",
@@ -174,8 +174,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15435,
-      "sha256": "1534bcc0a10d3c367f29afd92836d4644e8edd74cab63ba5f28cf09a38ead1f9"
+      "bytes": 15538,
+      "sha256": "8a2cbb0b60ced2eae47f691d36f3d255cd29fa2566526d3d9652891784d04c0c"
     },
     {
       "path": "templates/acceptance-template.md",
