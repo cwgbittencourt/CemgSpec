@@ -86,6 +86,8 @@ public sealed class AgentDiscovery
         var identity = $"{info.Identity}|sha256:{sha256}";
         var version = TryReadExeVersion(resolvedPath) ?? "manual-unversioned";
         var paths = GetCandidatePaths(provider);
+        if (provider == AgentProvider.Antigravity && Path.GetFileName(resolvedPath).Equals("agy.exe", StringComparison.OrdinalIgnoreCase))
+            version = ResolveVersion(provider, paths, resolvedPath, sha256);
 
         var initialState = provider is AgentProvider.ClaudeCode or AgentProvider.Kiro
             ? AgentCompatibilityState.Unsupported
@@ -167,7 +169,7 @@ public sealed class AgentDiscovery
                 var info = WindowsReadHandle.Info(handle);
                 var sha256 = ComputeSha256(resolved);
                 var identity = $"{info.Identity}|sha256:{sha256}";
-                var version = ResolveVersion(paths.VersionFiles, resolved);
+                var version = ResolveVersion(provider, paths, resolved, sha256);
 
                 if (provider is AgentProvider.ClaudeCode or AgentProvider.Kiro)
                 {
@@ -291,6 +293,20 @@ public sealed class AgentDiscovery
 
             _ => throw new ArgumentOutOfRangeException(nameof(provider))
         };
+    }
+
+    private static string ResolveVersion(AgentProvider provider, AgentCandidatePaths paths, string executablePath, string sha256)
+    {
+        if (provider == AgentProvider.Antigravity &&
+            Path.GetFileName(executablePath).Equals("agy.exe", StringComparison.OrdinalIgnoreCase))
+        {
+            // The CLI and IDE have independent releases. Never label agy.exe using an IDE version file.
+            // The known CLI version is bound to the exact executable evaluated by the real protection proof.
+            return string.Equals(sha256, AntigravityAnalyzeAdapter.VerifiedAntigravitySha256, StringComparison.Ordinal)
+                ? AntigravityAnalyzeAdapter.VerifiedAntigravityVersion
+                : TryReadExeVersion(executablePath) ?? "unknown";
+        }
+        return ResolveVersion(paths.VersionFiles, executablePath);
     }
 
     private static string ResolveVersion(IReadOnlyList<string> versionFiles, string executablePath)

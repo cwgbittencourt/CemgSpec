@@ -6,12 +6,47 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $publishDir = Join-Path $PSScriptRoot "dist\CemgSpec-win-x64"
 $payloadZip = Join-Path $PSScriptRoot "dist\payload.zip"
-$setupExe = Join-Path $PSScriptRoot "dist\CemgSpec-Setup.exe"
+$canonicalSetupExe = Join-Path $PSScriptRoot "dist\CemgSpec-Setup.exe"
 $icoPath = Join-Path $repoRoot "CemgSpec\wwwroot\cemgspec.ico"
 $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 
-if (Test-Path $publishDir) { Remove-Item $publishDir -Recurse -Force }
+# Evaluate the same MSBuild properties used by the application; no duplicate release numbers.
+$identityOutput = & dotnet msbuild (Join-Path $repoRoot 'CemgSpec\CemgSpec.csproj') -nologo -getProperty:Version,BuildNumber,AssemblyVersion,FileVersion,InformationalVersion
+if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel avaliar a identificacao da entrega.' }
+$identity = (($identityOutput -join [Environment]::NewLine) | ConvertFrom-Json).Properties
+$productVersion = [string]$identity.Version
+$buildNumber = [string]$identity.BuildNumber
+$assemblyVersion = [string]$identity.AssemblyVersion
+$fileVersion = [string]$identity.FileVersion
+$informationalVersion = [string]$identity.InformationalVersion
+if ($productVersion -notmatch '^\d+\.\d+\.\d+$' -or $buildNumber -notmatch '^\d+$' -or [int]$buildNumber -gt 65534) {
+    throw 'Version deve ter tres componentes numericos e BuildNumber deve estar entre 0 e 65534.'
+}
+$numericVersion = [version]$fileVersion
+if (@($numericVersion.Major,$numericVersion.Minor,$numericVersion.Build,$numericVersion.Revision | Where-Object { $_ -lt 0 -or $_ -gt 65534 }).Count) {
+    throw 'FileVersion excede os limites do formato Windows.'
+}
+$displayVersion = "$productVersion · Build $buildNumber"
+$versionLabel = "Versão $displayVersion"
+$setupExe = Join-Path $PSScriptRoot "dist\CemgSpec-Setup-$productVersion-build$buildNumber.exe"
+function Set-ReleaseIdentity([string]$code) {
+    $expanded = $code.Replace('__ASSEMBLY_VERSION__',$assemblyVersion).Replace('__FILE_VERSION__',$fileVersion)
+    $expanded = $expanded.Replace('__INFORMATIONAL_VERSION__',$informationalVersion).Replace('__DISPLAY_VERSION__',$displayVersion)
+    return $expanded.Replace('__VERSION_LABEL__',$versionLabel)
+}
+Write-Host "Gerando CEMG Spec — $versionLabel" -ForegroundColor Cyan
+
+# Build must never install unless -InstallLocally was explicitly requested.
+if (-not (Test-Path -LiteralPath $csc -PathType Leaf)) { throw '.NET Framework v4 x64 compiler is required.' }
+$resolvedPublish = [IO.Path]::GetFullPath($publishDir)
+$expectedPublish = [IO.Path]::GetFullPath((Join-Path $repoRoot 'installer\dist\CemgSpec-win-x64'))
+if ($resolvedPublish -ne $expectedPublish) { throw 'Unsafe publish cleanup path.' }
+& node (Join-Path $repoRoot 'tools\preview\verify.mjs')
+if ($LASTEXITCODE -ne 0) { throw 'Preview integrity failed; rebuild tools/preview first.' }
+if (Test-Path -LiteralPath $resolvedPublish) { Remove-Item -LiteralPath $resolvedPublish -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $publishDir | Out-Null
+
+Copy-Item -LiteralPath (Join-Path $repoRoot "CemgSpec\packages.lock.json") -Destination (Join-Path $PSScriptRoot "dist\publish.packages.lock.json") -Force
 
 Write-Host "1/4 Publicando CemgSpec Windows (win-x64, Self-Contained, Release com icone oficial)..." -ForegroundColor Cyan
 dotnet publish (Join-Path $repoRoot "CemgSpec\CemgSpec.csproj") `
@@ -19,14 +54,21 @@ dotnet publish (Join-Path $repoRoot "CemgSpec\CemgSpec.csproj") `
     -r win-x64 `
     --self-contained true `
     -p:PublishSingleFile=false `
+    "-p:NuGetLockFilePath=$(Join-Path $PSScriptRoot 'dist\publish.packages.lock.json')" `
     -o $publishDir `
     --nologo
 
 if ($LASTEXITCODE -ne 0) { throw "Falha no dotnet publish; instalador nao sera gerado." }
 
+& (Join-Path $PSScriptRoot 'Copy-RuntimeNotices.ps1') -PublishDir $publishDir -AssetsPath (Join-Path $repoRoot 'CemgSpec\obj\project.assets.json')
+if (-not $?) { throw 'Falha ao coletar avisos de runtime.' }
+& node (Join-Path $repoRoot 'tools\preview\verify.mjs') (Join-Path $publishDir 'wwwroot\lib\preview\vendor')
+if ($LASTEXITCODE -ne 0) { throw 'Published preview integrity failed.' }
+
 # Entregar a licenca propria junto com os avisos acessiveis pela tela Sobre.
 Copy-Item (Join-Path $repoRoot "LICENSE") (Join-Path $publishDir "LICENSE.txt") -Force
 $requiredNotices = @(
+    "runtime-licenses\manifest.json",
     "LICENSE.txt",
     "wwwroot\licenses\MIT.txt",
     "wwwroot\licenses\THIRD-PARTY-NOTICES-DOTNET.txt",
@@ -70,8 +112,9 @@ using System.Windows.Forms;
 [assembly: AssemblyDescription("Inicializador em segundo plano do CEMG Spec (sem janela de prompt)")]
 [assembly: AssemblyCompany("Carlos Wagner G. Bittencourt")]
 [assembly: AssemblyProduct("CEMG Spec")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("__ASSEMBLY_VERSION__")]
+[assembly: AssemblyFileVersion("__FILE_VERSION__")]
+[assembly: AssemblyInformationalVersion("__INFORMATIONAL_VERSION__")]
 
 namespace CemgSpecLauncher
 {
@@ -110,7 +153,7 @@ namespace CemgSpecLauncher
             trayIcon = new NotifyIcon
             {
                 Icon = appIcon,
-                Text = "CEMG Spec — Rodando em segundo plano (127.0.0.1:5187)",
+                Text = "CEMG Spec __DISPLAY_VERSION__ (127.0.0.1:5187)",
                 ContextMenuStrip = menu,
                 Visible = true
             };
@@ -238,6 +281,7 @@ namespace CemgSpecLauncher
     }
 }
 '@
+$launcherCode = Set-ReleaseIdentity $launcherCode
 [System.IO.File]::WriteAllText($launcherCs, $launcherCode, (New-Object System.Text.UTF8Encoding($true)))
 $launcherExe = Join-Path $publishDir "CemgSpec-Launcher.exe"
 & $csc /nologo /target:winexe /optimize+ `
@@ -245,6 +289,7 @@ $launcherExe = Join-Path $publishDir "CemgSpec-Launcher.exe"
     "/win32icon:$icoPath" `
     /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll `
     $launcherCs
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $launcherExe)) { throw "Falha ao compilar launcher." }
 Remove-Item $launcherCs -Force -ErrorAction SilentlyContinue
 
 # --- CemgSpec-Uninstall.exe ---
@@ -261,8 +306,9 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Desinstalador oficial do CemgSpec")]
 [assembly: AssemblyCompany("Carlos Wagner G. Bittencourt")]
 [assembly: AssemblyProduct("CemgSpec")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("__ASSEMBLY_VERSION__")]
+[assembly: AssemblyFileVersion("__FILE_VERSION__")]
+[assembly: AssemblyInformationalVersion("__INFORMATIONAL_VERSION__")]
 
 namespace CemgSpecUninstall
 {
@@ -345,6 +391,7 @@ namespace CemgSpecUninstall
     }
 }
 '@
+$uninstallCode = Set-ReleaseIdentity $uninstallCode
 [System.IO.File]::WriteAllText($uninstallCs, $uninstallCode, (New-Object System.Text.UTF8Encoding($true)))
 $uninstallExe = Join-Path $publishDir "CemgSpec-Uninstall.exe"
 & $csc /nologo /target:winexe /optimize+ `
@@ -352,10 +399,33 @@ $uninstallExe = Join-Path $publishDir "CemgSpec-Uninstall.exe"
     "/win32icon:$icoPath" `
     /r:System.dll /r:System.Windows.Forms.dll `
     $uninstallCs
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $uninstallExe)) { throw "Falha ao compilar desinstalador." }
 Remove-Item $uninstallCs -Force -ErrorAction SilentlyContinue
 
 Write-Host "3/4 Empacotando payload Windows e compilando CemgSpec-Setup.exe..." -ForegroundColor Cyan
 if (Test-Path $payloadZip) { Remove-Item $payloadZip -Force }
+# Include hashes of actual source files, not just the last committed revision.
+$sourceCommit = & git -c "safe.directory=$repoRoot" -C $repoRoot rev-parse HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Git commit unavailable.' }
+$sourceStatus = @(& git -c "safe.directory=$repoRoot" -C $repoRoot status --porcelain)
+$files = @(& git -c "safe.directory=$repoRoot" -C $repoRoot ls-files --cached --others --exclude-standard)
+$sourceFiles = @($files | ForEach-Object {
+    $path = Join-Path $repoRoot $_
+    if (Test-Path -LiteralPath $path -PathType Leaf) {
+        [pscustomobject]@{path=$_; sha256=(Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant()}
+    }
+})
+$buildInfo = [ordered]@{
+    productVersion=$productVersion; buildNumber=$buildNumber; fileVersion=$fileVersion
+    informationalVersion=$informationalVersion; displayVersion=$displayVersion
+    sourceCommit=("$sourceCommit").Trim(); workingTreeStatus=$sourceStatus; sourceFiles=$sourceFiles
+    sdk=(& dotnet --version); node=(& node --version); npm=(& npm --version)
+    windows=[Environment]::OSVersion.VersionString
+    builtAtUtc=[DateTime]::UtcNow.ToString('o'); target='win-x64'; selfContained=$true
+    localInstallationRequested=[bool]$InstallLocally; frameworkCompiler=$csc
+}
+$buildInfo | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $publishDir 'BUILD-INFO.json') -Encoding UTF8
+Copy-Item -LiteralPath (Join-Path $repoRoot 'tools\preview\elkjs-source.json') -Destination (Join-Path $publishDir 'elkjs-source.json')
 Compress-Archive -Path (Join-Path $publishDir "*") -DestinationPath $payloadZip -CompressionLevel Optimal
 
 $setupCs = Join-Path $PSScriptRoot "dist\SetupProgram.cs"
@@ -376,8 +446,9 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Carlos Wagner G. Bittencourt")]
 [assembly: AssemblyProduct("CEMG Spec")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Carlos Wagner G. Bittencourt")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("__ASSEMBLY_VERSION__")]
+[assembly: AssemblyFileVersion("__FILE_VERSION__")]
+[assembly: AssemblyInformationalVersion("__INFORMATIONAL_VERSION__")]
 
 namespace CemgSpecSetup
 {
@@ -395,7 +466,7 @@ namespace CemgSpecSetup
         public SetupForm()
         {
             targetDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "CemgSpec");
-            Text = "Instalador do CEMG Spec v1.0 (Windows Desktop)";
+            Text = "Instalador do CEMG Spec — __VERSION_LABEL__";
             Size = new Size(560, 390);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -449,8 +520,17 @@ namespace CemgSpecSetup
                 Location = new Point(94, 49),
                 AutoSize = true
             };
+            var lblVersion = new Label
+            {
+                Text = "__VERSION_LABEL__",
+                Font = new Font("Segoe UI", 8.5f, FontStyle.Regular),
+                ForeColor = Color.FromArgb(154, 167, 189),
+                Location = new Point(94, 69),
+                AutoSize = true
+            };
             header.Controls.Add(lblTitle);
             header.Controls.Add(lblSub);
+            header.Controls.Add(lblVersion);
             Controls.Add(header);
 
             var lblPathCaption = new Label
@@ -722,7 +802,7 @@ namespace CemgSpecSetup
                 {
                     if (key == null) return;
                     key.SetValue("DisplayName", "CEMG Spec — Auditoria técnica e visão executiva de negócios");
-                    key.SetValue("DisplayVersion", "1.0.0");
+                    key.SetValue("DisplayVersion", "__DISPLAY_VERSION__");
                     key.SetValue("Publisher", "Carlos Wagner G. Bittencourt");
                     key.SetValue("InstallLocation", installDir);
                     key.SetValue("DisplayIcon", displayIconPath);
@@ -745,6 +825,7 @@ namespace CemgSpecSetup
     }
 }
 '@
+$csCode = Set-ReleaseIdentity $csCode
 [System.IO.File]::WriteAllText($setupCs, $csCode, (New-Object System.Text.UTF8Encoding($true)))
 
 & $csc /nologo /target:winexe /optimize+ `
@@ -753,13 +834,14 @@ namespace CemgSpecSetup
     "/resource:$payloadZip,payload.zip" `
     /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:Microsoft.CSharp.dll `
     $setupCs
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $setupExe)) { throw "Falha ao compilar instalador." }
 
 Remove-Item $setupCs, $payloadZip -Force -ErrorAction SilentlyContinue
 Unblock-File -Path $setupExe -ErrorAction SilentlyContinue
 
-Write-Host "4/4 Atualizando instalacao local existente em %LOCALAPPDATA%\Programs\CemgSpec..." -ForegroundColor Cyan
+Write-Host "4/4 Build concluido. Instalacao local somente com -InstallLocally." -ForegroundColor Cyan
 $installedDir = Join-Path $env:LOCALAPPDATA "Programs\CemgSpec"
-if ((Test-Path $installedDir) -or $InstallLocally) {
+if ($InstallLocally) {
     Stop-Process -Name "CemgSpec-Launcher", "CemgSpec" -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 600
 
@@ -772,7 +854,7 @@ if ((Test-Path $installedDir) -or $InstallLocally) {
     $instUninstall = Join-Path $installedDir "CemgSpec-Uninstall.exe"
     $instIco = Join-Path $installedDir "cemgspec.ico"
     Set-ItemProperty -Path $regPath -Name "DisplayName" -Value "CEMG Spec - Auditoria tecnica e visao executiva de negocios"
-    Set-ItemProperty -Path $regPath -Name "DisplayVersion" -Value "1.0.0"
+    Set-ItemProperty -Path $regPath -Name "DisplayVersion" -Value $displayVersion
     Set-ItemProperty -Path $regPath -Name "Publisher" -Value "Carlos Wagner G. Bittencourt"
     Set-ItemProperty -Path $regPath -Name "InstallLocation" -Value $installedDir
     Set-ItemProperty -Path $regPath -Name "DisplayIcon" -Value $instLauncher
@@ -815,4 +897,18 @@ if ((Test-Path $installedDir) -or $InstallLocally) {
     Write-Host "Instalacao local em $installedDir atualizada e reiniciada em segundo plano!" -ForegroundColor Green
 }
 
+$canonicalUpdated = $false
+try {
+    Copy-Item -LiteralPath $setupExe -Destination $canonicalSetupExe -Force -ErrorAction Stop
+    $canonicalUpdated = $true
+} catch [System.IO.IOException] {
+    Write-Warning "O instalador sem versao no nome esta em uso. Use o artefato versionado: $setupExe"
+}
+[ordered]@{
+    productVersion=$productVersion; buildNumber=$buildNumber; fileVersion=$fileVersion
+    informationalVersion=$informationalVersion; canonicalSetup=$canonicalSetupExe; canonicalUpdated=$canonicalUpdated
+    setup=$setupExe; bytes=(Get-Item -LiteralPath $setupExe).Length
+    sha256=(Get-FileHash -LiteralPath $setupExe).Hash.ToLowerInvariant()
+    sourceCommit=$buildInfo.sourceCommit; payloadBuildInfo='CemgSpec-win-x64/BUILD-INFO.json'
+} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'dist\build-receipt.json') -Encoding UTF8
 Get-Item $setupExe | Select-Object Name, Length, FullName

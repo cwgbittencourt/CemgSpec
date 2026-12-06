@@ -1,0 +1,24 @@
+{
+  "package": "elkjs",
+  "version": "0.12.1",
+  "selectedLicense": "EPL-2.0",
+  "registryMetadataUrl": "https://registry.npmjs.org/elkjs/0.12.1",
+  "tarballUrl": "https://registry.npmjs.org/elkjs/-/elkjs-0.12.1.tgz",
+  "tarballIntegrity": "sha512-IhMYKHE4S2vtx0QrhBP3lYOIKDeIiJXBrdq9MGYkuB8ZHqhrBnHNfSUndjXFewrX1CPK8chwq+2NA0K0hliYuw==",
+  "upstreamCommit": "624ae90aa37110033a8af59c5ccbb292708b4317",
+  "sourceUrl": "https://github.com/kieler/elkjs/tree/624ae90aa37110033a8af59c5ccbb292708b4317",
+  "sourceArchiveUrl": "https://codeload.github.com/kieler/elkjs/zip/624ae90aa37110033a8af59c5ccbb292708b4317",
+  "sourceArchiveSha256": "26332783fd2c3e00a35fcdaec621c34a6e8f03c0dee6e2f38ea7f03eb6144aa5",
+  "verifiedRuntimeFiles": {
+    "node_modules/elkjs/lib/elk-api.js": "ccca46175c05bbd280b5de6c9853103711e52c666a101f145b717e345363e24d",
+    "node_modules/elkjs/lib/elk-worker.js": "275e6caf4af71c06f5afd673939bdb4c9a0edf6ad97b32476cb7bc6cfdc09d86",
+    "node_modules/elkjs/lib/elk-worker.min.js": "dca3a19d9ec37f5634bf5876b4ebd2455c3f43f0d32570136c13c13edaba9bfb",
+    "node_modules/elkjs/lib/elk.bundled.js": "b1032b7cfd2a57c54c6f0e8369d7665e19a579954f7cd20a6dae28f1912ea0d7",
+    "node_modules/elkjs/lib/main.js": "2e11f2611e1bc60bf3a15c267a0f128ecb5395cb348f733cbc44cefa341f4d44",
+    "node_modules/elkjs/lib/elk-api.d.ts": "93f3c5a56c99e0f88f6d6d45e24e4b6861b5500a7a6c03ea01f8af8d46d599af",
+    "node_modules/elkjs/lib/elk-worker.d.ts": "cfd7e67195b610f808ebab6ba1065cc2b1709af17309a1975a70f52f814459cc",
+    "node_modules/elkjs/lib/elk.bundled.d.ts": "6d5ae88a366b976d02fc68bc3cc15af8b23b287735dd506b32d55cb74452f7a3",
+    "node_modules/elkjs/lib/main.d.ts": "6d5ae88a366b976d02fc68bc3cc15af8b23b287735dd506b32d55cb74452f7a3"
+  },
+  "scope": "All published lib files match installed npm files and upstream gitHead byte-for-byte. This is not an independent rebuild of ELK/GWT or a legal certification."
+}

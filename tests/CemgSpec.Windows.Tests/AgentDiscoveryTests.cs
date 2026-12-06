@@ -7,7 +7,7 @@ using CemgSpec.Windows.Tests.Fixtures;
 
 namespace CemgSpec.Windows.Tests;
 
-public sealed class AgentDiscoveryTests
+public sealed class AgentDiscoveryTests(Xunit.Abstractions.ITestOutputHelper output)
 {
     private sealed class UnusedPicker : IFolderPicker
     {
@@ -208,18 +208,23 @@ public sealed class AgentDiscoveryTests
 
             // 3. Registering AnalyzeAntigravity seal enables Antigravity independently; invalidating Codex leaves Antigravity & GateAdapter Available.
             var agyAdapter = new AntigravityAnalyzeAdapter();
-            Assert.True(agyAdapter.TryRegisterVerifiedSeal(registry, fixture.Origin));
+            var expectedAntigravitySeal = agy.IsFound &&
+                string.Equals(agy.ExecutableSha256, AntigravityAnalyzeAdapter.VerifiedAntigravitySha256, StringComparison.Ordinal);
+            output.WriteLine($"Antigravity: path={agy.ExecutablePath}; version={agy.Version}; sha256={agy.ExecutableSha256}; verifiedSha256={AntigravityAnalyzeAdapter.VerifiedAntigravitySha256}");
+            var registered = agyAdapter.TryRegisterVerifiedSeal(registry, fixture.Origin);
+            Assert.Equal(expectedAntigravitySeal, registered);
             refreshed = compatibility.GetInstallations(ctx.Session.ProjectId);
             agy = refreshed.Single(i => i.Provider == AgentProvider.Antigravity);
-            Assert.Equal(AgentCompatibilityState.Compatible, agy.CompatibilityState);
+            Assert.Equal(registered ? AgentCompatibilityState.Compatible : AgentCompatibilityState.NotVerified, agy.CompatibilityState);
 
             compatibility.InvalidateProviderSeal(AgentProvider.Codex);
             Assert.Equal(AgentCompatibilityState.Stale, codex.CompatibilityState);
             Assert.Equal(CapabilityAvailability.PendingValidation, compatibility.EvaluateSelectedAgentAvailability(ctx.Session.ProjectId).Availability);
 
             compatibility.SelectAgent(ctx.Session.ProjectId, agy.AgentId);
-            Assert.Equal(AgentCompatibilityState.Compatible, agy.CompatibilityState);
-            Assert.Equal(CapabilityAvailability.Available, compatibility.EvaluateSelectedAgentAvailability(ctx.Session.ProjectId).Availability);
+            Assert.Equal(registered ? AgentCompatibilityState.Compatible : AgentCompatibilityState.NotVerified, agy.CompatibilityState);
+            Assert.Equal(registered ? CapabilityAvailability.Available : CapabilityAvailability.PendingValidation,
+                compatibility.EvaluateSelectedAgentAvailability(ctx.Session.ProjectId).Availability);
 
             var gateAvail = verifications.EvaluateAvailability(
                 VerificationType.CheckGate,
@@ -233,6 +238,103 @@ public sealed class AgentDiscoveryTests
         {
             Directory.Delete(fixture.Root, recursive: true);
         }
+    }
+
+    [Theory]
+    [InlineData(AgentProvider.Codex)]
+    [InlineData(AgentProvider.Antigravity)]
+    public void UnverifiedExecutableCannotRegisterAProtectionSeal(AgentProvider provider)
+    {
+        var fixture = DocumentaryFixture.Create();
+        try
+        {
+            var executable = Path.Combine(fixture.Root, provider == AgentProvider.Codex ? "codex.exe" : "agy.exe");
+            File.Copy(typeof(AgentDiscoveryTests).Assembly.Location, executable);
+            var paths = Enum.GetValues<AgentProvider>().ToDictionary(p => p,
+                p => new AgentCandidatePaths(p == provider ? [executable] : [], [], []));
+            var discovery = new AgentDiscovery(paths);
+            var registry = new CapabilityRegistry();
+            var found = discovery.DiscoverAll(fixture.Origin).Single(agent => agent.Provider == provider);
+            Assert.True(found.IsFound);
+            var registered = provider == AgentProvider.Codex
+                ? new CodexAnalyzeAdapter(discovery).TryRegisterVerifiedSeal(registry, fixture.Origin)
+                : new AntigravityAnalyzeAdapter(discovery, new CemgSpec.Infrastructure.Execution.TrustedCommandRunner().RunAsync)
+                    .TryRegisterVerifiedSeal(registry, fixture.Origin);
+            Assert.False(registered);
+            using var projects = CreateProjectService();
+            var capability = provider == AgentProvider.Codex ? ProtectedCapability.AnalyzeCodex : ProtectedCapability.AnalyzeAntigravity;
+            Assert.NotEqual(CapabilityAvailability.Available,
+                new VerificationService(projects, registry).EvaluateAvailability(VerificationType.AnalyzeDocuments,
+                    capability, found.Version ?? "", "win-x64", "v4").Availability);
+            Assert.True(fixture.IsUnchanged());
+        }
+        finally { Directory.Delete(fixture.Root, recursive: true); }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AntigravityCliDoesNotInheritAnUnrelatedIdeVersion(bool manuallyLocated)
+    {
+        var fixture = DocumentaryFixture.Create();
+        try
+        {
+            var executable = Path.Combine(fixture.Root, "agy.exe");
+            var ideVersion = Path.Combine(fixture.Root, "ide-version");
+            File.WriteAllText(executable, "MZ-synthetic-unverified-cli");
+            File.WriteAllText(ideVersion, "99.9.9-IDE");
+            var paths = Enum.GetValues<AgentProvider>().ToDictionary(p => p, p =>
+                p == AgentProvider.Antigravity
+                    ? new AgentCandidatePaths(manuallyLocated ? [] : [executable], [ideVersion], [])
+                    : new AgentCandidatePaths([], [], []));
+            var discovery = new AgentDiscovery(paths);
+            var installation = manuallyLocated
+                ? discovery.LocateManually(AgentProvider.Antigravity, executable, fixture.Origin)
+                : discovery.DiscoverAll(fixture.Origin).Single(a => a.Provider == AgentProvider.Antigravity);
+            Assert.True(installation.IsFound);
+            Assert.NotEqual("99.9.9-IDE", installation.Version);
+            Assert.NotEqual(AntigravityAnalyzeAdapter.VerifiedAntigravitySha256, installation.ExecutableSha256);
+            Assert.NotEqual(AgentCompatibilityState.Compatible, installation.CompatibilityState);
+            Assert.True(fixture.IsUnchanged());
+        }
+        finally { Directory.Delete(fixture.Root, recursive: true); }
+    }
+
+    [Fact]
+    public void HomologatedAntigravityCliHasTheVerifiedVersionAndIsEnabledOnlyByItsSeal()
+    {
+        var fixture = DocumentaryFixture.Create();
+        try
+        {
+            var discovery = new AgentDiscovery();
+            var agent = discovery.DiscoverAll(fixture.Origin).Single(a => a.Provider == AgentProvider.Antigravity);
+            Assert.Equal("1.5.19", agent.Version);
+            Assert.Equal(AntigravityAnalyzeAdapter.VerifiedAntigravitySha256, agent.ExecutableSha256);
+            var registry = new CapabilityRegistry();
+            Assert.Equal(CapabilityAvailability.PendingValidation,
+                registry.Availability(ProtectedCapability.AnalyzeAntigravity, agent.Version!, "win-x64", "v4"));
+            Assert.True(new AntigravityAnalyzeAdapter(discovery, new CemgSpec.Infrastructure.Execution.TrustedCommandRunner().RunAsync)
+                .TryRegisterVerifiedSeal(registry, fixture.Origin));
+            Assert.Equal(CapabilityAvailability.Available,
+                registry.Availability(ProtectedCapability.AnalyzeAntigravity, "1.5.19", "win-x64", "v4"));
+            Assert.Equal(CapabilityAvailability.PendingValidation,
+                registry.Availability(ProtectedCapability.AnalyzeAntigravity, "1.5.13", "win-x64", "v4"));
+            using var projects = CreateProjectService();
+            var context = projects.OpenSelected(fixture.Origin, fixture.Output);
+            var compatibility = new AgentCompatibilityService(projects, registry, discovery, new VerificationService(projects, registry));
+            agent = compatibility.GetInstallations(context.Session.ProjectId).Single(a => a.Provider == AgentProvider.Antigravity);
+            Assert.Equal(AgentCompatibilityState.Compatible, agent.CompatibilityState);
+            compatibility.SelectAgent(context.Session.ProjectId, agent.AgentId);
+            Assert.Equal(CapabilityAvailability.Available,
+                compatibility.EvaluateSelectedAgentAvailability(context.Session.ProjectId).Availability);
+            var manual = new AgentDiscovery(Enum.GetValues<AgentProvider>().ToDictionary(p => p,
+                _ => new AgentCandidatePaths([], [], [])))
+                .LocateManually(AgentProvider.Antigravity, agent.ExecutablePath!, fixture.Origin);
+            Assert.Equal(agent.Version, manual.Version);
+            Assert.Equal(agent.ExecutableSha256, manual.ExecutableSha256);
+            Assert.True(fixture.IsUnchanged());
+        }
+        finally { Directory.Delete(fixture.Root, recursive: true); }
     }
 
     private static ProjectService CreateProjectService()

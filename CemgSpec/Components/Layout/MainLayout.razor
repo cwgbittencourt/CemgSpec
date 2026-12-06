@@ -30,6 +30,7 @@
                     <span class="sidebar-project-name">@activeProject.Session.DisplayName</span>
                 </div>
             }
+            <div class="sidebar-version" aria-label="Versão do aplicativo" data-testid="app-version">@CemgSpec.Application.ProductIdentity.Display</div>
             <div class="sidebar-readonly" aria-label="Origem somente leitura"><span aria-hidden="true">◇</span> Somente leitura</div>
             <div class="theme-switcher" role="group" aria-label="Tema da interface">
                 <button type="button" class="@(!isLightTheme ? "theme-btn active" : "theme-btn")"

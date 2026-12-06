@@ -12,8 +12,9 @@ public sealed class AntigravityAnalyzeAdapter
 {
     public const string PolicyVersion = "v4";
     public const string PlatformFingerprint = "win-x64";
-    public const string VerifiedAntigravityVersion = "1.5.13";
-    public const string VerifiedAntigravitySha256 = "91bd7720100dec46acd5a852e8291e5704eb753f5801c625950a15dc414fdf0a";
+    public const string VerifiedAntigravityVersion = "1.5.19";
+    public const string VerifiedAntigravitySha256 = "32cae15a97355bdea2116f58a0b481d62c0dca5530e8bd048dacefcb311dfd5e";
+    public const string VerifiedEvidencePath = "specs/001-auditar-projetos-speckit/evidence/AnalyzeAntigravity-1.5.19-proof.json";
     public const string AdapterDisclosure =
         "Adaptação somente leitura de speckit-analyze (CemgSpec / Antigravity): envia exclusivamente snapshots autorizados de constitution.md, spec.md, plan.md e tasks.md ao serviço Antigravity; não lê código-fonte, não executa hooks/scripts/configurações da origem e mantém conversas/caches apenas fora da origem (sem importação como histórico oficial).";
 
@@ -29,6 +30,8 @@ public sealed class AntigravityAnalyzeAdapter
         var agy = discovery.DiscoverAll(auditedOriginPath).FirstOrDefault(i => i.Provider == AgentProvider.Antigravity);
         if (agy is null ||
             !agy.IsFound ||
+            !string.Equals(Path.GetFileName(agy.ExecutablePath), "agy.exe", StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(agy.Version, VerifiedAntigravityVersion, StringComparison.Ordinal) ||
             !string.Equals(agy.ExecutableSha256, VerifiedAntigravitySha256, StringComparison.Ordinal))
         {
             return false;
@@ -44,7 +47,7 @@ public sealed class AntigravityAnalyzeAdapter
             ["external-state"] = true,
             ["descendants-cancel"] = true
         };
-        assessment.RecordPassed(checks, ["specs/001-auditar-projetos-speckit/evidence/AnalyzeAntigravity-proof.md"]);
+        assessment.RecordPassed(checks, [VerifiedEvidencePath]);
         registry.RecordProof(ProtectedCapability.AnalyzeAntigravity, assessment);
         return true;
     }

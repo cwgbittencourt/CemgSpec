@@ -13,6 +13,12 @@ internal sealed record TrustedCommandDefinition(VerificationType Operation,strin
 internal sealed record CommandExecutionResult(int? ExitCode,string Output,string Error,bool Cancelled,bool TimedOut,bool LimitExceeded,bool RootTerminationConfirmed);
 internal sealed class TrustedCommandRunner
 {
+    private readonly Action<int>? processStarted;
+    internal TrustedCommandRunner(Action<int>? processStarted = null)
+    {
+        this.processStarted = processStarted;
+    }
+
     public async Task<CommandExecutionResult> RunAsync(TrustedCommandDefinition definition,string input,string workingDirectory,string originDirectory,TimeSpan timeout,CancellationToken cancellation=default)
     {
         if(!Enum.IsDefined(definition.Operation))throw new ArgumentOutOfRangeException(nameof(definition.Operation));
@@ -70,6 +76,7 @@ internal sealed class TrustedCommandRunner
         var stdout=ReadBounded(process.StandardOutput);var stderr=ReadBounded(process.StandardError);
         try
         {
+            processStarted?.Invoke(process.Id);
             await process.StandardInput.WriteAsync(input.AsMemory(),lifetime.Token);process.StandardInput.Close();
             await process.WaitForExitAsync(lifetime.Token);
             await Task.WhenAll(stdout,stderr).WaitAsync(lifetime.Token);

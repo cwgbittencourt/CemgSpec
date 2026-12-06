@@ -199,7 +199,8 @@ public sealed class AgentCompatibilityService(
         }
         else if (inst.Provider == AgentProvider.Antigravity)
         {
-            if (!string.Equals(inst.ExecutableSha256, AntigravityAnalyzeAdapter.VerifiedAntigravitySha256, StringComparison.Ordinal))
+            if (!string.Equals(inst.Version, AntigravityAnalyzeAdapter.VerifiedAntigravityVersion, StringComparison.Ordinal) ||
+                !string.Equals(inst.ExecutableSha256, AntigravityAnalyzeAdapter.VerifiedAntigravitySha256, StringComparison.Ordinal))
             {
                 inst.BeginVerification($"Binário do Antigravity ({inst.Version}) diverge da versão provada ({AntigravityAnalyzeAdapter.VerifiedAntigravityVersion}).");
                 return;

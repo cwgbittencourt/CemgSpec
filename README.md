@@ -27,6 +27,8 @@
 
 ## Visão Geral
 
+**Versão atual: 1.1.0 · Build 1** — versão de arquivo Windows `1.1.0.1`. A identificação é exibida no rodapé e na tela **Sobre**.
+
 O **CEMG Spec** é uma plataforma desktop para **Windows x64** voltada à **auditoria técnica e visão executiva de negócios com garantia 100% somente Leitura**, projetada para validar a conformidade documental, a rastreabilidade ponta a ponta de requisitos (`FR` / `NFR` / `RF` / `RNF`) e a prontidão executiva de projetos conduzidos com **SpecKit (`cemg-speckit-preset 1.0.0`)**.
 
 Diferente de ferramentas que alteram o repositório analisado, o **CEMG Spec** opera sob uma fronteira física **100% Somente Leitura (*Read-Only Origin*)**: nenhuma linha de código ou documento do projeto auditado é jamais modificada.
@@ -132,7 +134,7 @@ flowchart LR
 
 O **CEMG Spec** conta com um instalador gráfico de arquivo único que **não requer privilégios de Administrador** e **não exige instalação prévia do .NET**:
 
-1. Baixe ou execute o instalador publicado em **[`installer/CemgSpec-Setup.exe`](installer/CemgSpec-Setup.exe)** *(também disponível na seção [**Releases `v1.0.0`**](../../releases/tag/v1.0.0) do GitHub)*.
+1. Baixe ou execute o instalador **1.1.0 · Build 1** incluído no projeto: **[`installer/CemgSpec-Setup.exe`](installer/CemgSpec-Setup.exe)**.
 2. Na tela do instalador, mantenha marcadas as opções desejadas:
    - ☑ *Criar atalho com ícone CS na Área de Trabalho e no Menu Iniciar*
    - ☑ *Iniciar o CEMG Spec em segundo plano (ícone CS perto do relógio) e abrir navegador*
@@ -160,11 +162,25 @@ Em uma estação de desenvolvimento Windows x64 com o **.NET 10 SDK**:
 # Executar diretamente em modo desenvolvimento (abrindo o navegador):
 dotnet run --project .\CemgSpec\CemgSpec.csproj -- --open-browser
 
-# Ou regerar o instalador único (installer/dist/CemgSpec-Setup.exe):
+# Ou gerar o instalador da versão atual (installer/dist/CemgSpec-Setup-1.1.0-build1.exe):
 powershell -ExecutionPolicy Bypass -File .\installer\Build-Installer.ps1
 ```
 
 ---
+
+### Identificação da versão e do build
+
+A fonte única é `CemgSpec/CemgSpec.csproj`: `Version=1.1.0` e `BuildNumber=1`.
+O aplicativo usa `ProductIdentity` para exibir **Versão 1.1.0 · Build 1** no rodapé e na tela Sobre.
+O script do instalador avalia essas mesmas propriedades para gerar os metadados `1.1.0.1` / `1.1.0+build.1`,
+o título do instalador e a identificação de desinstalação do Windows.
+
+O build gera `installer/dist/CemgSpec-Setup-1.1.0-build1.exe` e tenta atualizar o alias
+`installer/dist/CemgSpec-Setup.exe`; se esse arquivo estiver em uso, utilize o nome versionado.
+O instalador incluído no repositório é `installer/CemgSpec-Setup.exe`.
+Para a próxima entrega, atualize `Version` e/ou `BuildNumber` na fonte única e revise as referências
+documentais da entrega atual. Não altere versões de dependências, do preset ou evidências históricas
+como se fossem versões do aplicativo.
 
 ## Como Utilizar o Programa (Passo a Passo)
 

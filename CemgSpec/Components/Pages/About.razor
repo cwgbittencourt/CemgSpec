@@ -9,7 +9,7 @@
             <div>
                 <p class="eyebrow">ESPECIFICAÇÕES · RASTREABILIDADE · EVIDÊNCIAS</p>
                 <h1>CEMG Spec</h1>
-                <span class="about-version">Versão @ProductVersion</span>
+                <span class="about-version" data-testid="about-version">@CemgSpec.Application.ProductIdentity.Display</span>
             </div>
         </div>
         <p class="about-tagline">Conexão entre o que foi pedido<br class="about-line-break" /> e o que foi construído.</p>
@@ -59,11 +59,3 @@
     </section>
     <footer class="about-footer">CEMG Spec · Conexão com evidências.</footer>
 </div>
-
-@code {
-    private static readonly string ProductVersion =
-        typeof(CemgSpec.Components.App).Assembly
-            .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
-            .OfType<System.Reflection.AssemblyInformationalVersionAttribute>()
-            .FirstOrDefault()?.InformationalVersion.Split('+')[0] ?? "1.0.0";
-}

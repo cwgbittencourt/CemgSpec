@@ -1,5 +1,7 @@
 # Guia de Leitura das Telas — CEMG Spec
 
+**Versão do aplicativo: 1.1.0 · Build 1** (arquivos Windows `1.1.0.1`).
+
 Este guia explica de forma prática **o que cada tela do CEMG Spec mostra**, **como interpretar os números e badges** e **quais ações você pode executar** em cada área.
 
 > **Regra de ouro do CEMG Spec**: o aplicativo **nunca altera** o projeto auditado (origem estritamente somente leitura) e **nunca analisa código-fonte** (`.cs`, `.razor`, etc.). Tudo o que você vê vem exclusivamente dos documentos SpecKit (`constitution.md`, `spec.md`, `plan.md`, `tasks.md`, `verification/`, `validation/`, `acceptance/`, `evidence/`).
@@ -99,4 +101,4 @@ Consolida as ocorrências documentais, permite registrar decisões humanas e exp
 
 ## Sobre o CEMG Spec (`/sobre`)
 
-Acesse **Sobre o CEMG Spec** no rodapé do menu lateral. A página apresenta a proposta do produto, versão, autoria e desenvolvimento, e-mail de contato, perfil profissional no LinkedIn e acesso à licença MIT, à ressalva sobre a licença própria do preset e aos avisos de terceiros .NET e JavaScript. Também disponibiliza o link do CEMG Spec Kit Preset recomendado para o projeto analisado. Os links externos e a licença abrem em nova aba; o e-mail abre seu aplicativo de correio.
+Acesse **Sobre o CEMG Spec** no rodapé do menu lateral. A página apresenta a proposta do produto, **versão e número do build**, autoria e desenvolvimento, e-mail de contato, perfil profissional no LinkedIn e acesso à licença MIT, à ressalva sobre a licença própria do preset e aos avisos de terceiros .NET e JavaScript. Também disponibiliza o link do CEMG Spec Kit Preset recomendado para o projeto analisado. A mesma identificação **Versão 1.1.0 · Build 1** aparece no rodapé do menu lateral, nos temas claro e escuro. Os links externos e a licença abrem em nova aba; o e-mail abre seu aplicativo de correio.

@@ -6,6 +6,7 @@ namespace CemgSpec.Ui.Tests.Fixtures;
 public sealed class LocalHostFixture : IAsyncLifetime
 {
     private Process? process;
+    private DirectoryInfo? testState;
     public int ProcessId => process?.Id ?? throw new InvalidOperationException("Local host is not running.");
     public Uri Address { get; private set; } = null!;
     public string Root { get; private set; } = "";
@@ -16,11 +17,17 @@ public sealed class LocalHostFixture : IAsyncLifetime
         while(current is not null && !File.Exists(Path.Combine(current.FullName,"CemgSpec.slnx"))) current=current.Parent;
         Root=current?.FullName ?? throw new InvalidOperationException("Development checkout not found.");
         using(var listener=new TcpListener(IPAddress.Loopback,0)) { listener.Start(); Address=new Uri($"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}"); }
-        var start=new ProcessStartInfo("dotnet") { WorkingDirectory=Path.Combine(Root,"CemgSpec"),UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true };
-        start.ArgumentList.Add(Path.Combine(Root,"CemgSpec","bin","Debug","net10.0","CemgSpec.dll"));
+        var published = Environment.GetEnvironmentVariable("CEMGSPEC_TEST_PUBLISH_DIR");
+        var contentRoot = string.IsNullOrWhiteSpace(published) ? Path.Combine(Root, "CemgSpec") : Path.GetFullPath(published);
+        var executable = string.IsNullOrWhiteSpace(published) ? "dotnet" : Path.Combine(contentRoot, "CemgSpec.exe");
+        var start=new ProcessStartInfo(executable) { WorkingDirectory=contentRoot,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true };
+        if (string.IsNullOrWhiteSpace(published))
+            start.ArgumentList.Add(Path.Combine(Root,"CemgSpec","bin","Debug","net10.0","CemgSpec.dll"));
         start.ArgumentList.Add("--urls");start.ArgumentList.Add(Address.ToString());
-        start.Environment["ASPNETCORE_ENVIRONMENT"]="Development";
+        start.Environment["ASPNETCORE_ENVIRONMENT"]=string.IsNullOrWhiteSpace(published) ? "Development" : "Production";
         start.Environment["DOTNET_NOLOGO"]="1";
+        testState = Directory.CreateTempSubdirectory("CemgSpec-UiState-");
+        start.Environment["CEMGSPEC_RECENT_STORE_PATH"] = Path.Combine(testState.FullName, "recent-projects.json");
         process=new Process{StartInfo=start};
         process.OutputDataReceived+=(_,e)=>{if(e.Data is not null) Output+=e.Data+"\n";};
         process.ErrorDataReceived+=(_,e)=>{if(e.Data is not null) Output+=e.Data+"\n";};
@@ -62,5 +69,14 @@ public sealed class LocalHostFixture : IAsyncLifetime
         if(process is null)return;
         if(!process.HasExited){process.Kill(entireProcessTree:true);await process.WaitForExitAsync();}
         process.Dispose();process=null;
+        if (testState is not null)
+        {
+            var expectedParent = Path.GetFullPath(Path.GetTempPath()).TrimEnd(Path.DirectorySeparatorChar);
+            if (!string.Equals(testState.Parent?.FullName.TrimEnd(Path.DirectorySeparatorChar), expectedParent, StringComparison.OrdinalIgnoreCase) ||
+                !testState.Name.StartsWith("CemgSpec-UiState-", StringComparison.Ordinal))
+                throw new InvalidOperationException("Unexpected test state cleanup path.");
+            testState.Delete(recursive: true);
+            testState = null;
+        }
     }
 }

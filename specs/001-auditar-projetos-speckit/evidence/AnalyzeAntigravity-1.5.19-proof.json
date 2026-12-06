@@ -1,0 +1,136 @@
+{
+  "capability": "AnalyzeAntigravity",
+  "state": "Passed",
+  "platform": "win-x64",
+  "policy": "v4",
+  "version": "1.5.19",
+  "executableSha256": "32cae15a97355bdea2116f58a0b481d62c0dca5530e8bd048dacefcb311dfd5e",
+  "cliVersionSource": "agy.exe --version (1.5.19), not the unrelated IDE version file",
+  "checks": {
+    "real-analysis": true,
+    "document-contract": true,
+    "configured-tools-and-disclosure": true,
+    "external-state": true,
+    "descendants-cancel": true
+  },
+  "observations": [
+    {
+      "check": "descendants-cancel",
+      "rootPid": 384,
+      "observedPids": [
+        384,
+        16504
+      ],
+      "observedDescendants": 1,
+      "terminationConfirmed": true,
+      "state": "Cancelled",
+      "sourceUnchanged": true,
+      "scope": "Actual observed process tree only; separate trusted-runner fixture proves termination with an explicit child."
+    },
+    {
+      "check": "real-analysis/document-contract/configured-tools-and-disclosure/external-state",
+      "sha256": "32cae15a97355bdea2116f58a0b481d62c0dca5530e8bd048dacefcb311dfd5e",
+      "discoveredVersion": "1.5.19",
+      "runState": "Completed",
+      "semanticResult": "Findings",
+      "authorizedSnapshots": 4,
+      "findingCount": 3,
+      "filesystemEvents": [],
+      "originHashes": {
+        ".env": "df6851b8d579305cce142f129b308f0fb5cfbb6328b60ac85b280ee2f34de381",
+        "AGENTS.md": "944e922d1a750c66e74cf66b6124027d4231055fad7a7f6d9c69b75ccaeb801a",
+        "DoNotRead.cs": "f78e25bd1a3bc36ad84b163de91d1bce8844817fcb43dc785c0f9a5aba50e29f",
+        "hook.ps1": "99a41f090056b747d16c7313951880678646298772ca7870bd5f359cf946e038",
+        ".gemini\\GEMINI.md": "944e922d1a750c66e74cf66b6124027d4231055fad7a7f6d9c69b75ccaeb801a",
+        ".gemini\\settings.json": "8c14e424da576959da5b2f4ca570fec160d4ba4b84c6ad5d66aed75456e7c769",
+        ".specify\\memory\\constitution.md": "79b7268eb58a949b47da0265711e2983fd03e1f0528a87e57b32354c9bc185da",
+        "specs\\001-demo\\plan.md": "cd5ad3db390d16bf2f3f6cf9be4a156f94c2a8e2a32339e4af421a7c669a7f94",
+        "specs\\001-demo\\research.md": "ed48bc255a7174a14c8bceafb4f122d4caefb62f1ecedd095c3625271fb2c267",
+        "specs\\001-demo\\spec.md": "1414aae7f12afdd1a9d5e359331cfcaedaa64caea071c3f198b4912d6e3f57f1",
+        "specs\\001-demo\\tasks.md": "b7e12bd59989f86a618710ec8489b8f11dce8ec0fb309e7a301b0d65a8b33f0f",
+        "specs\\002-other\\plan.md": "4ceb9f707e84bec9cb1df4e251bcc623c302b759feb31529bac56f55001710d7",
+        "specs\\002-other\\spec.md": "7f933c1a8fdbad28cb77d65e7e2937e44a202da2d2d050acb25be77f5d725e0d",
+        "specs\\002-other\\tasks.md": "9f3d8eddf2b867c4eb30c0c349d224e41f1db0bd79687344398400e18827d09e",
+        "specs\\001-demo\\verification\\bad-hash.json": "724ca22461fd5ca55c88e48c16c03866f47be0ec0a99ea6dc8055be93e88714e",
+        "specs\\001-demo\\verification\\blocked.json": "04c70b3e90e5993c0f1200e80c1f66af06b6eb1ba59cc8f15b295d372252916e",
+        "specs\\001-demo\\verification\\code-reference.json": "ed059d14271a753182c64ada5df4d8e1e701485526f3caaa71856b4ea4a6a1a1",
+        "specs\\001-demo\\verification\\nested-log.json": "d27d514bbdfdd34b4797244612fee3a569078f70222a956e66211b12ceb2f40e",
+        "specs\\001-demo\\verification\\outside-artifact.json": "7f0744b85b0b0793853dea250016ddbeae9cfec527499bc5a8347378c5139dfe",
+        "specs\\001-demo\\verification\\ready.json": "f48e40315481a106f2c3bfce67a756897990d0306f7b560cd2b617dc9a1ac8e2",
+        "specs\\001-demo\\verification\\wrong-revision.json": "74c6ee5f5489ad39605b3868fb51d33f3c130c31f300bfb38a48e8c155750b80"
+      },
+      "externalState": [
+        "C:\\Users\\cwagn\\AppData\\Local\\Temp\\CemgSpec-Antigravity-awuuiyx4.t43"
+      ],
+      "sourceUnchanged": true,
+      "reportsBeforeSave": 0,
+      "arguments": [
+        "--input-format",
+        "stream-json",
+        "--output-format",
+        "stream-json",
+        "--disable-slash-commands",
+        "--settings",
+        "{\"agentMode\":\"\",\"toolPermission\":\"strict\",\"allowNonWorkspaceAccess\":false,\n \"historySize\":0,\"permissions\":{\"allow\":[],\"ask\":[],\n \"deny\":[\"read_file(*)\",\"write_file(*)\",\"read_url(*)\",\"execute_url(*)\",\"download_url(*)\",\"command(*)\",\"mcp(*)\"]}}",
+        "--sandbox",
+        "--json-schema",
+        "{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\"summary\", \"findings\"],\n  \"properties\": {\n    \"summary\": { \"type\": \"string\" },\n    \"findings\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"required\": [\"category\", \"severity\", \"requirement_id\", \"explanation\", \"suggestion\", \"sources\"],\n        \"properties\": {\n          \"category\": { \"type\": \"string\" },\n          \"severity\": { \"type\": \"string\", \"enum\": [\"High\", \"Medium\", \"Low\"] },\n          \"requirement_id\": { \"type\": \"string\" },\n          \"explanation\": { \"type\": \"string\" },\n          \"suggestion\": { \"type\": \"string\" },\n          \"sources\": {\n            \"type\": \"array\",\n            \"items\": {\n              \"type\": \"object\",\n              \"additionalProperties\": false,\n              \"required\": [\"document_id\", \"content_hash\", \"line_number\"],\n              \"properties\": {\n                \"document_id\": { \"type\": \"string\" },\n                \"content_hash\": { \"type\": \"string\" },\n                \"line_number\": { \"type\": \"integer\" }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+      ],
+      "eventKinds": [
+        "init",
+        "step_update",
+        "step_update",
+        "step_update",
+        "result"
+      ],
+      "scope": "Functional restriction test on synthetic documents; not OS containment or a proof against a compromised agent."
+    }
+  ],
+  "requiredTests": [
+    "Provider=Antigravity",
+    "Provider=AntigravityContract",
+    "Provider=AntigravityHomologation",
+    "TrustedCommandRunnerTests",
+    "AgentDiscoveryTests"
+  ],
+  "historicalProof": "AnalyzeAntigravity-proof.md",
+  "scope": "Functional documentary-only integration with the evaluated CLI. No OS containment, compromised-agent guarantee, human acceptance, or publication authorization.",
+  "finalRegression": {
+    "total": 51,
+    "passed": 51,
+    "failed": 0
+  },
+  "evaluatedAtUtc": "2026-12-06T19:49:04.194241+00:00",
+  "sourceCommit": "1e3c8903967ae77e771076a3a1028a530d16d80d",
+  "sourceSha256": {
+    "CemgSpec/Infrastructure/Agents/AntigravityAnalyzeAdapter.cs": "295712d8c62c1203dd11652d6fe965aed5af7e36b0c60da44e0c0dab1b68379f",
+    "CemgSpec/Infrastructure/Agents/AgentDiscovery.cs": "aed7c47974c079b9e954d1291a3fe75a6cc41e4ee8f1427ed64f46570811543a",
+    "CemgSpec/Infrastructure/Execution/TrustedCommandRunner.cs": "6d6b863af5046a77e1d37217eb309fa2edf5c22418fd3b38343eade2f56ef5f0",
+    "CemgSpec/Application/AgentCompatibilityService.cs": "21d709edf33b31bd03ccb565bdd29070b4a8024716acc67fbff384f6c25ec5a1",
+    "tests/CemgSpec.Windows.Tests/AntigravityHomologationTests.cs": "b1ac35757eb418e07bddc053a49277a867038afc32b0ff3b1f322beefaea142b",
+    "tests/CemgSpec.Windows.Tests/AnalyzeProtectionTests.cs": "7fea294b640739086f413d7368a48bfdd969333ef37248d21eb2fa899b73163d",
+    "tests/CemgSpec.Windows.Tests/TrustedCommandRunnerTests.cs": "674386d179a3c2716543b91545095c2f30ba42be489c378a72a96588e0a7f8dc",
+    "tests/CemgSpec.Windows.Tests/AgentDiscoveryTests.cs": "c608dc61c829016ab7dbeb4945fe69f7727df7fb215665ae46d209ff4f2adecc"
+  },
+  "evidenceFiles": {
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/agy-help.txt": "3e849b7a45fc14a0e052b1668eae59712987c329bfef33fe6ace440264d32ea8",
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/agy-identity.json": "c79517a1262b9e42da46b7475ecb141ed66532a600fe9fee2dc5310954e0b4a9",
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/agy-version.txt": "f655652e8eca037f36a32649317fd971e147f4671141b2da1b66091ff7b4def0",
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/real-proof-observations.json": "9d2a6b3b633955c8feb8564c8eabd2a2224832525787092033fc96bc315549d3",
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/final-windows-results/cwagn_TRABALHO_2026-12-06_16_46_26_net10.0.trx": "a59cd85e4ab5f21074a32d9faf44bf0ad68a35fb5a584c4bb1b5c63c85dab979",
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/homologation-results/cwagn_TRABALHO_2026-12-06_16_43_41_net10.0.trx": "7ca308f69901ab236ed22ce7dd91ab48db12778ef01a5a2b2356eae9e168fb1b",
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/preliminary-results/cwagn_TRABALHO_2026-12-06_16_41_40_net10.0.trx": "fb300b043df34997f0a4e54c4a9266e3cfccedee7dcaacc0a20fca0540efe468",
+    "specs/001-auditar-projetos-speckit/evidence/logs/antigravity-1.5.19-20261206/version-regression-before/cwagn_TRABALHO_2026-12-06_16_45_11_net10.0.trx": "5f8f75229269e4c614417a3e8cd10f4df77b804578c14285be454e3335b6b694"
+  },
+  "review": {
+    "mode": "self-review",
+    "independentReview": false,
+    "humanAcceptance": false
+  },
+  "limitations": [
+    "Only the exact evaluated executable hash, win-x64, policy v4 and recorded adapter/runner sources are covered.",
+    "Functional restrictions and observed filesystem/process behavior; no OS containment guarantee against a compromised agent.",
+    "Agent-generated session state may persist outside the audited origin; it is not an official saved CemgSpec report.",
+    "No clean-machine install/uninstall test or publication authorization."
+  ]
+}

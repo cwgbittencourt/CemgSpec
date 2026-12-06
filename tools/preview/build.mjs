@@ -1,8 +1,10 @@
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile, mkdtemp, rename, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync, brotliCompressSync } from "node:zlib";
+import { verifyAssets } from "./verify.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const vendor = resolve(root, "../../CemgSpec/wwwroot/lib/preview/vendor");
@@ -19,7 +21,8 @@ const shared = {
     platform: "browser"
 };
 
-await mkdir(vendor, { recursive: true });
+// Build all files in memory; a failed build must not overwrite the shipped set.
+const pending = new Map();
 const entries = [
     {
         name: "mermaid.js",
@@ -42,6 +45,7 @@ for (const { name, source, ...options } of entries) {
     const result = await build({
         ...shared,
         ...options,
+        write: false,
         stdin: { contents: source, resolveDir: root },
         outfile
     });
@@ -56,8 +60,14 @@ for (const { name, source, ...options } of entries) {
         shipped.add(dependency);
     }
 
-    const bytes = await readFile(outfile);
-    bundles[name] = { bytes: bytes.length, sha256: sha256(bytes), packages: [...dependencies].sort() };
+    const bytes = result.outputFiles.find(file => file.path === outfile).contents;
+    pending.set(name, bytes);
+    const sourceInputs = {};
+    for (const [input, detail] of inputs) {
+        if (detail.bytesInOutput > 0 && input.startsWith("node_modules/"))
+            sourceInputs[input] = sha256(await readFile(join(root, input)));
+    }
+    bundles[name] = { bytes: bytes.length, sha256: sha256(bytes), packages: [...dependencies].sort(), sourceInputs };
 }
 
 const licenses = [
@@ -89,10 +99,31 @@ for (const path of [...shipped].sort()) {
 }
 
 const notices = licenses.join("\n") + "\n";
-await writeFile(join(vendor, "THIRD-PARTY-NOTICES.txt"), notices);
-await writeFile(join(vendor, "manifest.json"), JSON.stringify({
+pending.set("THIRD-PARTY-NOTICES.txt", Buffer.from(notices));
+pending.set("manifest.json", Buffer.from(JSON.stringify({
     lockSha256: sha256(lockBytes),
     noticesSha256: sha256(notices),
     bundles,
     packages
-}, null, 2) + "\n");
+}, null, 2) + "\n"));
+
+// Both compression variants belong to the same generated set.
+for (const [name, bytes] of [...pending]) {
+    pending.set(name + ".gz", gzipSync(bytes));
+    pending.set(name + ".br", brotliCompressSync(bytes));
+}
+await mkdir(dirname(vendor), { recursive: true });
+const stage = await mkdtemp(join(dirname(vendor), ".vendor-stage-"));
+const backup = stage + "-previous";
+try {
+    for (const [name, bytes] of pending) await writeFile(join(stage, name), bytes);
+    await verifyAssets(stage, join(root, "package-lock.json"));
+    await rename(vendor, backup);
+    try { await rename(stage, vendor); }
+    catch (error) { await rename(backup, vendor); throw error; }
+    await rm(backup, { recursive: true });
+
+} finally {
+    await rm(stage, { recursive: true, force: true });
+}
+console.log("Generated and verified preview assets, notices and compressed variants.");

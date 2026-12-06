@@ -72,4 +72,45 @@ public sealed class TrustedCommandRunnerTests
             Directory.Delete(fixture.Root, recursive: true);
         }
     }
+
+    [Fact]
+    public async Task CancellationBeforeStartNeverInvokesTheProcessObserver()
+    {
+        var fixture = DocumentaryFixture.Create();
+        try
+        {
+            using var cancellation = new CancellationTokenSource();
+            cancellation.Cancel();
+            var started = false;
+            var runner = new TrustedCommandRunner(_ => started = true);
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => runner.RunAsync(
+                Definition("--wait"), "", fixture.Evidence, fixture.Origin, TimeSpan.FromSeconds(15), cancellation.Token));
+            Assert.False(started);
+            Assert.True(fixture.IsUnchanged());
+        }
+        finally { Directory.Delete(fixture.Root, recursive: true); }
+    }
+
+    [Fact]
+    public async Task CancellationAtActualStartTerminatesTheObservedProcess()
+    {
+        var fixture = DocumentaryFixture.Create();
+        try
+        {
+            using var cancellation = new CancellationTokenSource();
+            int? started = null;
+            var runner = new TrustedCommandRunner(pid => { started = pid; cancellation.Cancel(); });
+            var result = await runner.RunAsync(Definition("--wait"), "", fixture.Evidence, fixture.Origin,
+                TimeSpan.FromSeconds(15), cancellation.Token);
+            Assert.NotNull(started);
+            Assert.True(result.Cancelled);
+            Assert.True(result.RootTerminationConfirmed);
+            Assert.False(result.TimedOut);
+            try { using var process = Process.GetProcessById(started.Value); Assert.True(process.HasExited); }
+            catch (ArgumentException) { }
+            Assert.True(fixture.IsUnchanged());
+        }
+        finally { Directory.Delete(fixture.Root, recursive: true); }
+    }
+
 }

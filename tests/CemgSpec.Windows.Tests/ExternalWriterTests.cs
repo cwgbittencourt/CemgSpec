@@ -52,7 +52,7 @@ public sealed class ExternalWriterTests
                 SelectedFormats: ExportFormat.Markdown | ExportFormat.Json | ExportFormat.Csv,
                 DestinationIdentity: ctx.Session.OutputDirectoryIdentity,
                 SourceHashes: new Dictionary<string, string> { ["specs/001/spec.md"] = "abc123" },
-                ToolVersions: ["CemgSpec 1.0.0"],
+                ToolVersions: [$"CemgSpec {ProductIdentity.Version} · Build {ProductIdentity.Build}"],
                 Limitations: ["Auditoria exclusivamente documental; não lê código-fonte."],
                 Findings: [finding],
                 Decisions: [decision],
@@ -118,7 +118,7 @@ public sealed class ExternalWriterTests
                 SelectedFormats: ExportFormat.Markdown | ExportFormat.Json,
                 DestinationIdentity: ctx.Session.OutputDirectoryIdentity,
                 SourceHashes: new Dictionary<string, string>(),
-                ToolVersions: ["CemgSpec 1.0.0"],
+                ToolVersions: [$"CemgSpec {ProductIdentity.Version} · Build {ProductIdentity.Build}"],
                 Limitations: ["Auditoria documental."],
                 Findings: [],
                 Decisions: [],
@@ -185,7 +185,7 @@ public sealed class ExternalWriterTests
                 rec1Id, projectId, ctx.Session.DisplayName, "Projeto completo",
                 new DateTimeOffset(2026, 11, 20, 18, 0, 0, TimeSpan.Zero), false,
                 ExportFormat.Markdown | ExportFormat.Json, ctx.Session.OutputDirectoryIdentity,
-                new Dictionary<string, string>(), ["CemgSpec 1.0.0"], ["Documental."],
+                new Dictionary<string, string>(), [$"CemgSpec {ProductIdentity.Version} · Build {ProductIdentity.Build}"], ["Documental."],
                 [findingA, findingB], [], null));
             Assert.Equal(SaveState.Saved, save1.State);
 
@@ -193,7 +193,7 @@ public sealed class ExternalWriterTests
                 rec2Id, projectId, ctx.Session.DisplayName, "Projeto completo",
                 new DateTimeOffset(2026, 11, 20, 18, 5, 0, TimeSpan.Zero), false,
                 ExportFormat.Markdown | ExportFormat.Json, ctx.Session.OutputDirectoryIdentity,
-                new Dictionary<string, string>(), ["CemgSpec 1.0.0"], ["Documental."],
+                new Dictionary<string, string>(), [$"CemgSpec {ProductIdentity.Version} · Build {ProductIdentity.Build}"], ["Documental."],
                 [findingB, findingC], [], null));
             Assert.Equal(SaveState.Saved, save2.State);
 

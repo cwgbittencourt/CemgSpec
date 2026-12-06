@@ -18,3 +18,11 @@
         right: 0.75rem;
         top: 0.5rem;
     }
+
+.sidebar-version {
+    color: var(--muted);
+    font-size: .75rem;
+    line-height: 1.5;
+    padding: 8px 12px;
+    overflow-wrap: anywhere;
+}

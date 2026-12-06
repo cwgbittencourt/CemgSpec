@@ -8,6 +8,8 @@
 
 ## Overview
 
+**Current version: 1.1.0 · Build 1** — Windows file version `1.1.0.1`. The application displays this identity in the sidebar footer and on the About page.
+
 **CemgSpec** is a desktop application for **Windows 10/11 x64**. It reviews Spec Kit artifacts, traces requirements (`FR`, `NFR`, `RF`, `RNF`), and shows delivery readiness from engineering and business perspectives. It opens the audited project in read-only mode and exports reports to a separate directory.
 
 ### Recommended setup
@@ -80,7 +82,7 @@ flowchart LR
 
 ### Option 1 — Windows installer
 
-1. Download [CemgSpec-Setup.exe](installer/CemgSpec-Setup.exe) or get it from [release v1.0.0](https://github.com/cwgbittencourt/CemgSpec/releases/tag/v1.0.0). The self-contained installer runs without administrator privileges or a separate .NET installation.
+1. Use the **1.1.0 · Build 1** installer included in the project: [CemgSpec-Setup.exe](installer/CemgSpec-Setup.exe). The self-contained installer runs without administrator privileges or a separate .NET installation.
 2. Choose whether to add shortcuts and start CemgSpec in the background, then click the install button.
 3. The installer uses `%LOCALAPPDATA%\Programs\CemgSpec`. Open the application at `http://127.0.0.1:5187` or use the shortcut. The system tray menu lets you open the browser or exit the application.
 
@@ -95,7 +97,17 @@ dotnet run --project .\CemgSpec\CemgSpec.csproj -- --open-browser
 powershell -ExecutionPolicy Bypass -File .\installer\Build-Installer.ps1
 ```
 
-The installer build writes `installer/dist/CemgSpec-Setup.exe`.
+The installer build writes `installer/dist/CemgSpec-Setup-1.1.0-build1.exe` and attempts to update
+the `installer/dist/CemgSpec-Setup.exe` alias. If the alias is in use, use the versioned file.
+The repository installer is `installer/CemgSpec-Setup.exe`.
+
+### Version and build identity
+
+`CemgSpec/CemgSpec.csproj` is the single source: `Version=1.1.0` and `BuildNumber=1`.
+The footer and About page use `ProductIdentity`. The installer evaluates the same MSBuild properties
+for its title, executable metadata (`1.1.0.1` / `1.1.0+build.1`) and Windows uninstall entry.
+For the next delivery, update `Version` and/or `BuildNumber` and the current-release documentation.
+Dependency, preset, component-policy and historical-evidence versions are independent.
 
 ## Use the application
 

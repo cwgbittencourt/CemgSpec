@@ -27,21 +27,19 @@ builder.Services.AddSingleton<LocalSessionRegistry>();
 builder.Services.AddScoped<LocalSessionService>();
 builder.Services.AddScoped<IFolderPicker,CemgSpec.Infrastructure.Documents.NativeFolderPicker>();
 var gatePackage = new CemgSpec.Infrastructure.Gates.GatePackage();
-var agentDiscovery = new CemgSpec.Infrastructure.Agents.AgentDiscovery();
-var codexAdapter = new CemgSpec.Infrastructure.Agents.CodexAnalyzeAdapter(agentDiscovery);
-var antigravityAdapter = new CemgSpec.Infrastructure.Agents.AntigravityAnalyzeAdapter();
 var capabilityRegistry = new CapabilityRegistry();
 gatePackage.TryRegisterVerifiedSeal(capabilityRegistry);
-codexAdapter.TryRegisterVerifiedSeal(capabilityRegistry);
-antigravityAdapter.TryRegisterVerifiedSeal(capabilityRegistry);
 var externalReportWriter = new CemgSpec.Infrastructure.Reports.ExternalReportWriter();
 externalReportWriter.TryRegisterVerifiedSeal(capabilityRegistry);
 builder.Services.AddSingleton(capabilityRegistry);
 builder.Services.AddSingleton(gatePackage);
 builder.Services.AddSingleton<CemgSpec.Infrastructure.Gates.GateExecutor>();
-builder.Services.AddSingleton(agentDiscovery);
-builder.Services.AddSingleton(codexAdapter);
-builder.Services.AddSingleton(antigravityAdapter);
+// AI integration is disabled: do not discover installed agents or register their seals at startup.
+// Keep adapters lazy for dependency injection; reactivation requires an explicit integration change.
+builder.Services.AddSingleton<CemgSpec.Infrastructure.Agents.AgentDiscovery>();
+builder.Services.AddSingleton<CemgSpec.Infrastructure.Agents.CodexAnalyzeAdapter>(services =>
+    new(services.GetRequiredService<CemgSpec.Infrastructure.Agents.AgentDiscovery>()));
+builder.Services.AddSingleton<CemgSpec.Infrastructure.Agents.AntigravityAnalyzeAdapter>();
 builder.Services.AddSingleton(externalReportWriter);
 builder.Services.AddSingleton<CemgSpec.Infrastructure.Reports.SavedHistoryReader>();
 builder.Services.AddSingleton<CemgSpec.Infrastructure.Reports.ExecutiveSummarySerializer>();

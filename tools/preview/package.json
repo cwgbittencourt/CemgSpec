@@ -10,6 +10,11 @@
     "esbuild": "0.28.2"
   },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "verify": "node verify.mjs",
+    "test": "node --test verify.test.mjs"
+  },
+  "overrides": {
+    "dompurify": "3.5.1"
   }
 }

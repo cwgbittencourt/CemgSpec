@@ -224,8 +224,12 @@ public sealed class AnalyzeProtectionTests
             // 2. Real cancellation test: cancel an active Codex process and confirm process tree termination.
             var cancelPrep = verifications.PrepareAnalyzeRun(ctx.Session.ProjectId, otherFeature.FeatureId, codex, availability);
             var cancelRun = cancelPrep.Run!;
-            using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(350));
-            await adapter.ExecuteAsync(ctx, otherFeature.FeatureId, codex, cancelRun, cts.Token);
+            using var cts = new CancellationTokenSource();
+            int? startedProcessId = null;
+            var cancellingRunner = new TrustedCommandRunner(pid => { startedProcessId = pid; cts.Cancel(); });
+            var cancelAdapter = new CodexAnalyzeAdapter(discovery, customRunner: cancellingRunner.RunAsync);
+            await cancelAdapter.ExecuteAsync(ctx, otherFeature.FeatureId, codex, cancelRun, cts.Token);
+            Assert.NotNull(startedProcessId);
 
             Assert.Equal(RunState.Cancelled, cancelRun.State);
             Assert.True(cancelRun.CancelRequested);
@@ -252,6 +256,7 @@ public sealed class AnalyzeProtectionTests
     [InlineData("tool-event")]
     [InlineData("cancelled")]
     [InlineData("missing")]
+    [InlineData("cancel-before-start")]
     public async Task AntigravityHarnessKeepsOnlyDocumentaryResults(string scenario)
     {
         var fixture = DocumentaryFixture.Create();
@@ -341,7 +346,9 @@ public sealed class AnalyzeProtectionTests
                 context.Catalog.Generation, agentId: installation.AgentId);
             run.BeginPreparing(context.Catalog.Entries.Where(entry =>
                 entry.Kind == CatalogKind.Constitution || entry.FeatureId == feature.FeatureId).Select(entry => entry.DocumentId).ToArray());
-            var metadata = await adapter.ExecuteAsync(context, feature.FeatureId, installation, run);
+            using var cancellation = new CancellationTokenSource();
+            if (scenario == "cancel-before-start") cancellation.Cancel();
+            var metadata = await adapter.ExecuteAsync(context, feature.FeatureId, installation, run, cancellation.Token);
 
             switch (scenario)
             {
@@ -373,6 +380,12 @@ public sealed class AnalyzeProtectionTests
                 case "cancelled":
                     Assert.Equal(RunState.Cancelled, run.State);
                     Assert.True(run.TerminationConfirmed);
+                    Assert.Null(run.SemanticResult);
+                    break;
+                case "cancel-before-start":
+                    Assert.Equal(RunState.Blocked, run.State);
+                    Assert.Null(externalState);
+                    Assert.Null(metadata);
                     Assert.Null(run.SemanticResult);
                     break;
                 case "missing":
@@ -458,8 +471,12 @@ public sealed class AnalyzeProtectionTests
                 e.Kind == CatalogKind.Constitution || (e.FeatureId == otherFeature.FeatureId && e.Kind is CatalogKind.Spec or CatalogKind.Plan or CatalogKind.Tasks))
                 .Select(e => e.DocumentId).ToArray());
 
-            using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(350));
-            await adapter.ExecuteAsync(ctx, otherFeature.FeatureId, agy, cancelRun, cts.Token);
+            using var cts = new CancellationTokenSource();
+            int? startedProcessId = null;
+            var cancellingRunner = new TrustedCommandRunner(pid => { startedProcessId = pid; cts.Cancel(); });
+            var cancelAdapter = new AntigravityAnalyzeAdapter(discovery, cancellingRunner.RunAsync);
+            await cancelAdapter.ExecuteAsync(ctx, otherFeature.FeatureId, agy, cancelRun, cts.Token);
+            Assert.NotNull(startedProcessId);
 
             Assert.Equal(RunState.Cancelled, cancelRun.State);
             Assert.True(cancelRun.CancelRequested);
