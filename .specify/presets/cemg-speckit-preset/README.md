@@ -1,8 +1,52 @@
-# CEMG Spec Kit Preset
+**Português** | [English](README.en.md)
 
-Preset oficial **`cemg-speckit-preset`** (`v1.0.0`) para o GitHub Spec Kit (`>=1.1.3`), compatível e validado com **Codex**, **GitHub Copilot**, **Antigravity**, **Claude Code** e **Kiro CLI**.
+<p align="center">
+  <img src="docs/assets/cemg-speckit-preset-banner.png" alt="CEMG Spec Kit Preset — desenvolvimento orientado a especificações com rastreabilidade, testes reproduzíveis e aprovação humana" width="100%">
+</p>
 
-Padroniza o desenvolvimento assistido por IA com **testes e execução reproduzível obrigatórios**, **rastreabilidade ponta a ponta de requisitos**, **revisão técnica com evidências**, **PRs menores e verificáveis** e **governança humana explícita** para publicação em Homologação (DEV) e Produção (Usuário Final + PO).
+<p align="center">
+  <img src="docs/assets/badge-preset.png" alt="Preset 1.0.0" height="24">
+  <img src="docs/assets/badge-spec-kit.png" alt="GitHub Spec Kit 1.1.3 ou superior" height="24">
+  <img src="docs/assets/badge-python.png" alt="Python 3.11 ou superior" height="24">
+</p>
+
+<p align="center">
+  <a href="#instalacao">Instalação</a> ·
+  <a href="#vitrine-do-preset">Vitrine do preset</a> ·
+  <a href="docs/ADOCAO.md">Guia de adoção</a> ·
+  <a href="docs/CONTROLES.md">Controles</a> ·
+  <a href="docs/VALIDACAO.md">Validação técnica</a> ·
+  <a href="#autor-e-contato">Contato</a> ·
+  <a href="LICENSE.txt">Licença</a>
+</p>
+
+---
+
+## Visão geral
+
+O **CEMG Spec Kit Preset** padroniza o desenvolvimento assistido por IA com **requisitos rastreáveis**, **testes reproduzíveis**, **revisão técnica com evidências** e **aprovação humana**. Foi validado com **Codex**, **GitHub Copilot**, **Antigravity**, **Claude Code** e **Kiro CLI**.
+
+| Etapa | Engenharia | Validação e aceite |
+| --- | --- | --- |
+| Especificação | Vincula requisitos, critérios de aceite e cenários de teste. | Esclarece decisões de negócio que afetam escopo ou comportamento. |
+| Implementação | Divide o trabalho em PRs verificáveis e revisa o diff com base nos requisitos. | Registra os resultados de testes e a execução pelo meio real de uso. |
+| Entrega | Organiza evidências e registros de prontidão vinculados à revisão do código. | O DEV valida em homologação, o usuário final executa o UAT e o PO participa do aceite de produção. |
+
+### Experimente em uma história de demonstração
+
+Acompanhe um cadastro do requisito ao aceite. Você vai instalar o preset, implementar uma CLI pequena, executar um teste reproduzível, registrar a decisão do DEV e conferir os vínculos no CemgSpec.
+
+[Seguir o tutorial do requisito ao aceite](docs/tutorial-requisito-ao-aceite.md)
+
+## Vitrine do preset
+
+### Da história de usuário ao PR
+
+O exemplo de cadastro de cliente reúne especificação, decisões de planejamento, tarefas e roteiro funcional. O exemplo de PRs mostra como dividir a entrega em incrementos verificáveis. [História de cadastro](examples/US1-cadastro.md) · [Divisão em PRs](examples/US1-prs.md)
+
+### Da execução ao aceite
+
+O preset fornece modelos para registrar a execução técnica, orientar o teste do usuário final e formalizar o aceite da história. [Roteiro DEV](templates/dev-validation-template.md) · [Roteiro UAT](templates/uat-validation-template.md) · [Termo de aceite](templates/acceptance-template.md)
 
 ## Por que usar este preset e quais os ganhos?
 
@@ -92,6 +136,8 @@ e demais comandos. O nome e a forma de invocação dependem da integração (sup
 Codex, GitHub Copilot, Antigravity, Claude Code e Kiro CLI); em integrações com
 skills são usados `$speckit-specify` / `/speckit-specify` e assim por diante.
 Não há executável separado nem necessidade de renomear o CLI specify.
+
+<a name="instalacao"></a>
 
 ## Como aplicar o preset (Nova aplicação vs. Aplicação existente)
 
@@ -244,8 +290,17 @@ do DEV, ele pode confirmar a impossibilidade e decidir explicitamente entre
 e verificação estrutural específica sem converter impossibilidade em teste aprovado.
 Ver `policies/EXECUCAO-REPRODUZIVEL.md` e `docs/EXECUCAO.md`.
 
-## Autor e Licenciamento
+## Autor e contato
 
-- **Autor**: Carlos Wagner G. Bittencourt
+<p align="center">
+  <img src="docs/assets/autor.png" alt="Autoria e desenvolvimento por Carlos Wagner G. Bittencourt" width="100%">
+</p>
+
+<p align="center">
+  <a href="mailto:wagner@cemg-tecinfo.com"><img src="docs/assets/contato-email.png" alt="Enviar e-mail para wagner@cemg-tecinfo.com" width="48%"></a>
+  <a href="https://br.linkedin.com/in/carlos-wagner-g-bittencourt-847902114"><img src="docs/assets/contato-linkedin.png" alt="Perfil de Carlos Wagner G. Bittencourt no LinkedIn" width="48%"></a>
+</p>
+
+## Licenciamento
 - **Licença do preset:** uso gratuito sob licença própria, com restrição de redistribuição das contribuições CEMG, conforme [LICENSE.txt](LICENSE.txt). As partes de terceiros preservam suas próprias licenças, incluindo a MIT do GitHub Spec Kit; consulte [NOTICE.md](NOTICE.md) e [LICENSE-SPEC-KIT.txt](LICENSE-SPEC-KIT.txt). As permissões previstas nos Termos do GitHub para repositórios públicos permanecem ressalvadas na licença.
 - **Componentes de terceiros (`LICENSE-SPEC-KIT.txt` e `NOTICE.md`)**: Os snapshots base em `commands/speckit.*.md` derivam do GitHub Spec Kit 1.1.3 (Copyright (c) GitHub, Inc., sob licença MIT).
