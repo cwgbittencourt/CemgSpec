@@ -1,212 +1,306 @@
 **Português** | [English](README.en.md)
 
-<div align="center">
-
-<img src="docs/assets/cemgspec-hero.svg" alt="CEMG Spec — Auditoria técnica e visão executiva de negócios com garantia 100% somente Leitura" width="100%" />
-
-<br />
-
-[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%2F11%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](installer/CemgSpec-Setup.exe)
-[![.NET](https://img.shields.io/badge/.NET-10.0%20Self--Contained-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](CemgSpec/CemgSpec.csproj)
-[![SpecKit](https://img.shields.io/badge/Preset-cemg--speckit--preset%201.0.0-7C3AED?style=for-the-badge)](#visão-geral)
-[![Segurança](https://img.shields.io/badge/Origem-100%25%20Somente%20Leitura-10B981?style=for-the-badge)](#arquitetura-e-fronteira-de-segurança)
-[![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT%20(As--Is)-F59E0B?style=for-the-badge)](LICENSE)
-
 <p align="center">
-  <a href="#como-instalar-e-executar-no-windows"><strong>⬇ Baixar Instalador Windows</strong></a> ·
-  <a href="#vitrine-visual-da-aplicação"><strong>🖥 Vitrine Visual das Telas</strong></a> ·
-  <a href="#arquitetura-e-fronteira-de-segurança"><strong>🛡 Arquitetura &amp; Segurança</strong></a> ·
-  <a href="#como-utilizar-o-programa-passo-a-passo"><strong>📖 Guia Passo a Passo</strong></a> ·
-  <a href="docs/apresentacao-cemg-spec.pdf"><strong>📊 Apresentação Executiva (PDF)</strong></a> ·
-  <a href="#licença"><strong>⚖ Licença &amp; Termos</strong></a>
+  <img src="docs/assets/cemg-speckit-preset-banner.png" alt="CEMG Spec Kit Preset — desenvolvimento orientado a especificações com rastreabilidade, testes reproduzíveis e aprovação humana" width="100%">
 </p>
 
-</div>
-
----
-
-## Visão Geral
-
-O **CEMG Spec** é uma plataforma desktop para **Windows x64** voltada à **auditoria técnica e visão executiva de negócios com garantia 100% somente Leitura**, projetada para validar a conformidade documental, a rastreabilidade ponta a ponta de requisitos (`FR` / `NFR` / `RF` / `RNF`) e a prontidão executiva de projetos conduzidos com **SpecKit (`cemg-speckit-preset 1.0.0`)**.
-
-Diferente de ferramentas que alteram o repositório analisado, o **CEMG Spec** opera sob uma fronteira física **100% Somente Leitura (*Read-Only Origin*)**: nenhuma linha de código ou documento do projeto auditado é jamais modificada.
-
-### Configuração recomendada: CEMG Spec Kit Preset
-
-Para aproveitar a rastreabilidade documental do **CEMG Spec**, recomendamos aplicar o [**CEMG Spec Kit Preset**](https://github.com/cwgbittencourt/cemg-speckit-preset) ao projeto analisado. Ele padroniza requisitos, critérios de aceite, tarefas e evidências de validação, facilitando a conexão entre o que foi pedido e o que foi construído.
-
-Consulte as [instruções de instalação e adoção do preset](https://github.com/cwgbittencourt/cemg-speckit-preset#instalacao). A instalação atualiza os templates e comandos para o trabalho futuro, mas **não adapta automaticamente especificações antigas nem a constituição já preenchida**. Em projetos existentes, revise esses documentos conforme o guia de adoção.
-
-O CEMG Spec consulta os registros disponíveis; aplicar o preset não comprova, por si só, que a implementação atende aos requisitos.
-
-### Veja a rastreabilidade em um exemplo executável
-
-Use um projeto de demonstração para abrir o requisito no CemgSpec e seguir os vínculos até o plano, as tarefas, o teste e o registro de aceite. O tutorial mostra como gerar esses artefatos com o preset e como revisá-los no painel técnico e na visão de negócio.
-
-[Seguir o tutorial do requisito ao aceite](https://github.com/cwgbittencourt/cemg-speckit-preset/blob/main/docs/tutorial-requisito-ao-aceite.md)
-
-### Dupla Perspectiva de Governança
-
-| Dimensão | Visão Técnica *(Engenharia / QA / Arquitetura)* | Visão de Negócio *(BA / PO / Diretoria)* |
-| :--- | :--- | :--- |
-| **Foco Principal** | Integridade estrutural dos artefatos SpecKit e cobertura de código/testes | Prontidão de entrega por História de Usuário (`US1..USn`) e homologações humanas |
-| **Indicadores (KPIs)** | Requisitos cobertos, Tarefas concluídas, Documentos esperados e Ocorrências abertas | Prontidão da Funcionalidade (%), Prontas para Aceite, Aguardando Usuário e Pendências Críticas |
-| **Validações Auditadas** | `constitution.md`, `spec.md`, `plan.md`, `tasks.md` e `verification/*-stage.json` | **Validação DEV** (`USx-dev.md`), **Validação Usuário** (`USx-user.md` / `USx-uat.md`) e **Aceite PO** (`acceptance/USx.md`) |
-| **Saída Auditável** | Pacote técnico (`report.md`, `report.json`, `findings.csv`, `indicators.csv`, `manifest.json`) | **Resumo Executivo em Markdown/HTML** com delta de evolução (*Antes × Agora*) |
-
----
-
-## Vitrine Visual da Aplicação
-
-### 1. Dashboard — Visão de Negócio (Analista de Negócio / PO / Diretoria)
-Painel executivo com os 4 cartões de prontidão, matriz de entregas por História de Usuário (`US1..USn`), status de homologação (**Validação DEV**, **Validação Usuário** e **Aceite PO**), tooltips com o caminho exato do arquivo esperado e exportação de Resumo Executivo.
-
 <p align="center">
-  <img src="docs/assets/screen-dashboard-ba.png" alt="CEMG Spec — Dashboard Visão de Negócio (BA)" width="96%" />
+  <img src="docs/assets/badge-preset.png" alt="Preset 1.0.0" height="24">
+  <img src="docs/assets/badge-spec-kit.png" alt="GitHub Spec Kit 1.1.3 ou superior" height="24">
+  <img src="docs/assets/badge-python.png" alt="Python 3.11 ou superior" height="24">
 </p>
 
-### 2. Dashboard — Visão Técnica e Ocorrências Documentais
-Métricas de conformidade documental, estado formal dos gates (`READY` / `BLOCKED`), filtros em cascata (**Fase $\rightarrow$ História**, **Gravidade** e **Situação**) e deep-link direto para a linha exata do arquivo onde a ocorrência foi detectada.
-
 <p align="center">
-  <img src="docs/assets/screen-dashboard-tecnico.png" alt="CEMG Spec — Dashboard Visão Técnica" width="96%" />
-</p>
-
-### 3. Gestão de Projetos e Grade de Projetos Recentes
-Seleção explícita em duas etapas (**Origem Somente Leitura** e **Destino Externo de Relatórios**), com histórico persistente dos últimos projetos auditados para reabertura em 1 clique.
-
-<p align="center">
-  <img src="docs/assets/screen-projetos.png" alt="CEMG Spec — Tela de Projetos e Funcionalidades" width="96%" />
-</p>
-
-### 4. Matriz de Rastreabilidade de Requisitos e Leitor Seguro de Documentos
-Inspeção detalhada de cada requisito (`FR`/`RF` e `NFR`/`RNF`) com seus vínculos na especificação, plano, tarefas e evidências, integrada ao leitor seguro com modos **Visualização**, **Código-fonte** (numerado linha a linha) e **Dividido**.
-
-<p align="center">
-  <img src="docs/assets/screen-requisitos.png" alt="CEMG Spec — Matriz de Rastreabilidade de Requisitos" width="48%" />
-  <img src="docs/assets/screen-documentos.png" alt="CEMG Spec — Leitor Seguro de Documentos" width="48%" />
+  <a href="#instalacao">Instalação</a> ·
+  <a href="#vitrine-do-preset">Vitrine do preset</a> ·
+  <a href="docs/ADOCAO.md">Guia de adoção</a> ·
+  <a href="docs/CONTROLES.md">Controles</a> ·
+  <a href="docs/VALIDACAO.md">Validação técnica</a> ·
+  <a href="#autor-e-contato">Contato</a> ·
+  <a href="LICENSE.txt">Licença</a>
 </p>
 
 ---
 
-## Arquitetura e Fronteira de Segurança
+## Visão geral
 
-```mermaid
-flowchart LR
-    subgraph Origem["📁 Projeto Auditado (Somente Leitura)"]
-        direction TB
-        C[".specify/memory/constitution.md"]
-        S["specs/NNN-feature/spec.md · plan.md · tasks.md"]
-        V["validation/ · acceptance/ · verification/"]
-    end
+O **CEMG Spec Kit Preset** padroniza o desenvolvimento assistido por IA com **requisitos rastreáveis**, **testes reproduzíveis**, **revisão técnica com evidências** e **aprovação humana**. Foi validado com **Codex**, **GitHub Copilot**, **Antigravity**, **Claude Code** e **Kiro CLI**.
 
-    subgraph Core["🛡️ CEMG Spec Core (Windows x64 · Loopback 127.0.0.1)"]
-        direction TB
-        H["WindowsReadHandle + Guardião SHA-256 (Anti-TOCTOU)"]
-        T["Motor Técnico (Rastreabilidade & Gates cemg-speckit-preset 1.0.0)"]
-        B["Motor Executivo (Visão de Negócio BA / PO & Evolução)"]
-        H --> T
-        H --> B
-    end
+| Etapa | Engenharia | Validação e aceite |
+| --- | --- | --- |
+| Especificação | Vincula requisitos, critérios de aceite e cenários de teste. | Esclarece decisões de negócio que afetam escopo ou comportamento. |
+| Implementação | Divide o trabalho em PRs verificáveis e revisa o diff com base nos requisitos. | Registra os resultados de testes e a execução pelo meio real de uso. |
+| Entrega | Organiza evidências e registros de prontidão vinculados à revisão do código. | O DEV valida em homologação, o usuário final executa o UAT e o PO participa do aceite de produção. |
 
-    subgraph Destino["📤 Pasta Externa de Relatórios (Isolada)"]
-        direction TB
-        R["Pacote Auditável (MD / JSON / CSV + manifest.json)"]
-        E["Resumo Executivo para Diretoria / PO (.html / .md)"]
-    end
+### Experimente em uma história de demonstração
 
-    Origem -- "Leitura Estrita (Zero Escrita)" --> H
-    T -- "Gravação Explícita Fora da Origem" --> R
-    B -- "Exportação Executiva" --> E
-```
+Acompanhe um cadastro do requisito ao aceite. Você vai instalar o preset, implementar uma CLI pequena, executar um teste reproduzível, registrar a decisão do DEV e conferir os vínculos no CemgSpec.
 
-- **Proteção Nativa Win32 (`WindowsReadHandle`):** Todos os arquivos da origem são abertos exclusivamente com descritores de leitura (`GENERIC_READ`), bloqueando junções/reparse points maliciosos e validando a identidade do volume/índice e o hash `SHA-256` antes e depois de cada leitura.
-- **Isolamento de Rede (`Loopback-Only`):** O servidor local responde exclusivamente em `127.0.0.1:5187` com sessão criptográfica `HttpOnly` / `SameSite=Strict`, recusando qualquer conexão externa da rede local.
-- **Impossibilidade de Contaminação da Origem:** O `ExternalReportWriter` verifica por identidade de handle do Windows que a pasta de relatórios nunca coincide nem está contida dentro da pasta do projeto auditado.
+[Seguir o tutorial do requisito ao aceite](docs/tutorial-requisito-ao-aceite.md)
+
+## Vitrine do preset
+
+### Da história de usuário ao PR
+
+O exemplo de cadastro de cliente reúne especificação, decisões de planejamento, tarefas e roteiro funcional. O exemplo de PRs mostra como dividir a entrega em incrementos verificáveis. [História de cadastro](examples/US1-cadastro.md) · [Divisão em PRs](examples/US1-prs.md)
+
+### Da execução ao aceite
+
+O preset fornece modelos para registrar a execução técnica, orientar o teste do usuário final e formalizar o aceite da história. [Roteiro DEV](templates/dev-validation-template.md) · [Roteiro UAT](templates/uat-validation-template.md) · [Termo de aceite](templates/acceptance-template.md)
+
+## Por que usar este preset e quais os ganhos?
+
+No fluxo padrão de desenvolvimento assistido por IA (mesmo com Spec Kit puro),
+é comum que agentes gerem código rapidamente, mas tratem testes como opcionais,
+assumam decisões de negócio sem perguntar, declarem tarefas "concluídas" apenas
+porque compilaram ou passaram em um mock isolado e entreguem PRs grandes demais
+para revisão humana confiável.
+
+O `cemg-speckit-preset` transforma o Spec Kit em um **processo de engenharia auditável,
+orientado a evidências e com governança humana explícita**. Principais ganhos:
+
+- **Fim do "compilou, está pronto" (Validação e Execução Reproduzível)**:
+  testes deixam de ser opcionais. Além de testes automatizados, a IA é obrigada
+  a iniciar e acionar o produto pelo meio real de uso (UI, API, CLI, mensageria,
+  job ou biblioteca), observar o resultado e registrar evidências verificáveis
+  antes de disponibilizar a entrega.
+- **Zero decisões críticas adivinhadas pela IA**: elimina o limite artificial de
+  perguntas na etapa de especificação/clarificação para decisões materiais (escopo,
+  segurança, comportamento e aceite). A IA para e pergunta em vez de "chutar"
+  regras de negócio silenciosamente.
+- **Rastreabilidade ponta a ponta**: cada requisito (`RF`/`RNF` ou `FR`/`NFR`),
+  critério de aceite (`USn-ACnn`) e cenário de teste (`USn-Snn`) é vinculado
+  diretamente às tasks em `tasks.md`, aos PRs planejados, às evidências de teste
+  e ao termo de aceite.
+- **PRs menores, seguros e fáceis de revisar**: exige planejamento prévio da
+  divisão em PRs por coesão funcional, complexidade e capacidade de verificação,
+  garantindo que incrementos intermediários mantenham o sistema em estado seguro.
+- **Revisão técnica estruturada com evidências**: antes de pedir revisão humana,
+  a IA executa um review contra o diff real e os requisitos, documentando achados
+  impeditivos, regressões e revalidações após correções.
+- **Roteiros prontos para DEV (Homologação) e Usuário Final (UAT / Produção)**:
+  gera automaticamente dois planos de validação distintos por história — um
+  roteiro técnico reproduzível para o DEV (`validation/USx-dev.md`) e um roteiro
+  em linguagem de negócio para o Usuário Final (`validation/USx-uat.md`).
+- **Governança humana inegociável**: separa claramente o que a IA faz do que é
+  responsabilidade humana. A IA nunca aprova PRs, nunca assina aceite de
+  homologação (exclusivo do DEV) ou de produção (exclusivo do Usuário Final + PO)
+  e nunca mascara falhas ou impossibilidades técnicas como testes aprovados.
+- **Gates verificáveis por hash (SHA-256)**: inclui ferramentas locais
+  (`check_gate.py` e `record_test.py`) que validam integridade das evidências,
+  logs de execução, vínculo com o commit/revisão exato do código e presença das
+  aprovações humanas exigidas em cada estágio.
+
+## O que fornece
+
+- Templates de spec, plan e tasks com rastreabilidade e validação obrigatória.
+- Evidências de execução e review, roteiro do DEV, aceite e descrição de PR.
+- Política de PRs por escopo, complexidade e possibilidade de teste.
+- Adendo ao modelo de constituição e dez comandos habituais personalizados.
+- Exemplos, instruções de adoção e relatório de validação técnica.
+
+## Compatibilidade e pré-requisitos
+
+Requer Spec Kit `>=1.1.3` (versão base verificada: 1.1.3) e **Python 3.11+** disponível no terminal.
+Os comandos preservam snapshots do fluxo oficial 1.1.3 e o manifesto permite
+instalação em qualquer versão igual ou superior a 1.1.3.
+
+> [!IMPORTANT]
+> **Dependência do Python e do CLI `specify` no `PATH` (Windows/PowerShell)**
+>
+> O Spec Kit (`specify`) e as ferramentas deste preset (`check_gate.py`, `record_test.py` e `verify_package.py`) dependem do Python no `PATH`. Em ambientes Windows onde o Python não foi adicionado ao `PATH` (ou onde o `specify` foi instalado via `uv tool`), comandos como `python` ou `specify` podem falhar com *"não é reconhecido como um nome de um cmdlet..."*.
+>
+> **Como verificar e resolver:**
+> 1. **Se o Python Launcher (`py`) estiver instalado**: você pode substituir `python` por `py` ao rodar scripts (ex.: `py tools/verify_package.py`).
+> 2. **Para adicionar o Python e o `specify` ao `PATH` do seu usuário no Windows (PowerShell)**:
+>    ```powershell
+>    # Exemplo adicionando Python 3.12 local e a pasta de binários do uv/specify ao PATH do usuário:
+>    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+>    $novosCaminhos = @(
+>        "$env:LOCALAPPDATA\Programs\Python\Python312",
+>        "$env:LOCALAPPDATA\Programs\Python\Python312\Scripts",
+>        "$env:USERPROFILE\.local\bin"
+>    )
+>    foreach ($p in $novosCaminhos) {
+>        if ((Test-Path $p) -and ($userPath -notlike "*$p*")) {
+>            $userPath = "$userPath;$p"
+>        }
+>    }
+>    [Environment]::SetEnvironmentVariable("Path", $userPath, "User")
+>    ```
+>    *(Feche e reabra o terminal/IDE após executar para recarregar o `PATH`, e confirme com `python --version` e `specify --version`).*
+> 3. **Se ainda não tiver o Python instalado**: instale via `winget install Python.Python.3.12` (ou pelo instalador oficial em python.org marcando a opção **"Add python.exe to PATH"**).
+
+Os comandos usuais continuam sendo speckit.specify, speckit.plan, speckit.tasks
+e demais comandos. O nome e a forma de invocação dependem da integração (suportando
+Codex, GitHub Copilot, Antigravity, Claude Code e Kiro CLI); em integrações com
+skills são usados `$speckit-specify` / `/speckit-specify` e assim por diante.
+Não há executável separado nem necessidade de renomear o CLI specify.
+
+<a name="instalacao"></a>
+
+## Como aplicar o preset (Nova aplicação vs. Aplicação existente)
+
+Antes de começar, tenha este pacote (`cemg-speckit-preset`, pasta que contém o `preset.yml`) em um diretório local acessível (ex.: `C:\Projetos\cemg-speckit-preset`).
+
+Escolha a chave da sua integração de IA para usar no parâmetro `--integration`:
+- **Codex**: `codex`
+- **GitHub Copilot**: `copilot`
+- **Antigravity**: `agy`
+- **Claude Code**: `claude`
+- **Kiro CLI**: `kiro-cli`
 
 ---
 
-## Como Instalar e Executar no Windows
+### Cenário 1: Em uma NOVA aplicação (do zero)
 
-### Opção 1 — Instalador Gráfico Único (`CemgSpec-Setup.exe`) *(Recomendado)*
-
-O **CEMG Spec** conta com um instalador gráfico de arquivo único que **não requer privilégios de Administrador** e **não exige instalação prévia do .NET**:
-
-1. Baixe ou execute o instalador publicado em **[`installer/CemgSpec-Setup.exe`](installer/CemgSpec-Setup.exe)** *(também disponível na seção [**Releases `v1.0.0`**](../../releases/tag/v1.0.0) do GitHub)*.
-2. Na tela do instalador, mantenha marcadas as opções desejadas:
-   - ☑ *Criar atalho com ícone CS na Área de Trabalho e no Menu Iniciar*
-   - ☑ *Iniciar o CEMG Spec em segundo plano (ícone CS perto do relógio) e abrir navegador*
-3. Clique em **Instalar agora**.
-4. O aplicativo será instalado em `%LOCALAPPDATA%\Programs\CemgSpec` e abrirá automaticamente no navegador em `http://127.0.0.1:5187`.
-
-> [!TIP]
-> **Execução Invisível em Segundo Plano (Sem Janela Preta de Prompt):**  
-> Ao iniciar o **CEMG Spec** pelo atalho da Área de Trabalho ou Menu Iniciar, o programa roda silenciosamente em segundo plano e posiciona o ícone **`CS ✓` na bandeja do sistema (perto do relógio do Windows)**.  
-> Clique com o **botão direito** no ícone **`CS ✓`** perto do relógio para **Abrir o CEMG Spec no navegador** ou **Encerrar o CEMG Spec**.
-
-#### Como Desinstalar no Windows
-Você pode desinstalar o **CEMG Spec** a qualquer momento por qualquer um dos 3 caminhos abaixo (seus projetos e relatórios salvos permanecem intactos):
-1. **Configurações do Windows:** *Configurações → Aplicativos → Aplicativos instalados → CEMG Spec → Desinstalar*.
-2. **Menu Iniciar:** *Menu Iniciar → Todos os aplicativos → CEMG Spec → Desinstalar CEMG Spec*.
-3. **Pelo próprio `CemgSpec-Setup.exe`:** Abra o instalador e clique no botão vermelho **Desinstalar versão atual**.
-
----
-
-### Opção 2 — Compilar o Instalador ou Executar via Código-Fonte (.NET 10 SDK)
-
-Em uma estação de desenvolvimento Windows x64 com o **.NET 10 SDK**:
+Use este fluxo quando estiver criando um projeto novo:
 
 ```powershell
-# Executar diretamente em modo desenvolvimento (abrindo o navegador):
-dotnet run --project .\CemgSpec\CemgSpec.csproj -- --open-browser
+# 1. Crie a pasta do novo projeto e entre nela
+mkdir C:\Projetos\MinhaNovaApp
+cd C:\Projetos\MinhaNovaApp
 
-# Ou regerar o instalador único (installer/dist/CemgSpec-Setup.exe):
-powershell -ExecutionPolicy Bypass -File .\installer\Build-Installer.ps1
+# 2. Inicialize o Spec Kit escolhendo o seu agente (ex.: agy, codex, copilot, claude ou kiro-cli)
+specify init --here --integration agy
+
+# 3. Instale o preset cemg-speckit-preset apontando para a pasta onde está o preset.yml
+specify preset add --dev "C:\Projetos\cemg-speckit-preset"
+
+# 4. Confirme que o preset e os templates/comandos estão ativos
+specify preset list
+specify preset info cemg-speckit-preset
+specify preset resolve spec-template
+specify preset resolve speckit.tasks
 ```
 
----
-
-## Como Utilizar o Programa (Passo a Passo)
-
-1. **Carregar um Projeto (`Projetos`):**
-   - Clique em **Carregar projeto** $\rightarrow$ **1. Escolher projeto** (selecione a pasta-raiz da solução que contém `.specify` e `specs`) $\rightarrow$ **2. Escolher destino** (selecione uma pasta **fora** do projeto para salvar relatórios) $\rightarrow$ **Confirmar carregamento**.
-2. **Acompanhar Indicadores Executivos e Técnicos (`Dashboard`):**
-   - Alterne no topo entre **Visão Técnica** e **Visão de Negócio (BA)**.
-   - Na **Visão de Negócio (BA)**, passe o mouse sobre os selos de **Validação DEV**, **Validação Usuário** e **Aceite PO** para ver o caminho exato do arquivo esperado, clique em **`? Glossário`** para consultar as palavras-chave de aprovação (`Decisão: ACEITO`, `Resultado: APROVADO`) ou clique em **`Exportar Resumo Executivo`**.
-3. **Auditar Requisitos (`Requisitos`):**
-   - Selecione qualquer requisito (`FR-001`, `RF-001`, `NFR-001`, `RNF-001`) para inspecionar sua cobertura documental na aba **Resumo** e navegar pelos arquivos citados na aba **Vínculos**.
-4. **Inspecionar Artefatos (`Documentos`):**
-   - Navegue pela árvore documental do projeto com visualização Markdown rica, código-fonte numerado linha a linha ou modo dividido lado a lado.
-5. **Registrar Pareceres e Salvar Relatório (`Sugestões`):**
-   - Registre decisões humanas (*Aceita*, *Rejeitada*, *Adiada*, *Resolvida*) com justificativa e exporte o pacote completo com manifesto criptográfico `SHA-256`.
+Depois disso, abra o projeto na sua IDE/agente e inicie pelo comando de constituição (`/speckit-constitution` ou `$speckit-constitution`) para estabelecer os princípios do projeto já com o adendo de qualidade da CEMG.
 
 ---
 
-## Documentação e Apresentação Executiva
+### Cenário 2: Em uma aplicação EXISTENTE que AINDA NÃO usa Spec Kit
 
-- 📘 **[Guia Completo de Uso das Telas (Markdown)](docs/GUIA_DE_USO_TELAS.md)**
-- 📊 **[Apresentação Executiva para Diretoria / Board (PDF Paisagem A4)](docs/apresentacao-cemg-spec.pdf)**
-- 🌐 **[Apresentação Executiva Interativa (HTML Retina 2x)](docs/apresentacao-cemg-spec.html)**
+Use este fluxo quando o projeto já tem código-fonte em andamento, mas nunca teve o Spec Kit configurado (`.specify/` ainda não existe):
+
+```powershell
+# 1. Entre na pasta da aplicação existente e crie uma branch dedicada
+cd C:\Projetos\MinhaAppExistente
+git checkout -b chore/adotar-cemg-speckit-preset
+
+# 2. Inicialize o Spec Kit no diretório atual (--force permite rodar em pasta não vazia sem apagar seu código)
+specify init --here --force --integration agy
+
+# 3. Instale o preset cemg-speckit-preset
+specify preset add --dev "C:\Projetos\cemg-speckit-preset"
+
+# 4. Verifique a instalação e o diff gerado no Git
+specify preset list
+specify preset resolve speckit.specify
+git status
+```
+
+> [!NOTE]
+> O comando `specify init --here --force` cria apenas a estrutura `.specify/` e a pasta de skills/comandos do agente escolhido (ex.: `.agents/skills/`, `.github/skills/`, `.claude/skills/` ou `.kiro/prompts/`), sem tocar no código-fonte da sua aplicação.
 
 ---
 
-## Autor e Contato
+### Cenário 3: Em uma aplicação EXISTENTE que JÁ usa Spec Kit
+
+Use este fluxo quando o projeto já possui `.specify/` inicializado (e possivelmente specs ou constituição anteriores):
+
+```powershell
+# 1. Entre na pasta do projeto e crie uma branch para registrar a adoção do preset
+cd C:\Projetos\MinhaAppComSpecKit
+git checkout -b chore/atualizar-cemg-speckit-preset
+
+# 2. Instale o preset cemg-speckit-preset (ou use 'preset update' se já tiver versão anterior instalada)
+specify preset add --dev "C:\Projetos\cemg-speckit-preset"
+# Caso já exista uma versão anterior de cemg-speckit-preset instalada:
+# specify preset update cemg-speckit-preset --dev "C:\Projetos\cemg-speckit-preset"
+
+# 3. Confirme se a camada vencedora (top layer) de templates e comandos é o cemg-speckit-preset
+specify preset list
+specify preset info cemg-speckit-preset
+specify preset resolve spec-template
+specify preset resolve speckit.tasks
+```
+
+**Cuidados importantes em projetos que já usam Spec Kit:**
+- `--dev` **copia** o pacote para `.specify/presets/cemg-speckit-preset/` dentro do projeto alvo; alterações futuras na pasta de origem exigem `specify preset update`.
+- Instalar o preset **atualiza os comandos do agente e templates futuros**, mas **não reescreve automaticamente** `specs/` antigas nem sobrescreve um `.specify/memory/constitution.md` que já tenha sido preenchido pela equipe.
+- Para incorporar as novas regras de qualidade à constituição existente do projeto, reinicie a sessão do agente (para recarregar as skills) e execute conscientemente o comando `/speckit-constitution` (ou `$speckit-constitution`).
+- Se o projeto tiver arquivos em `.specify/templates/overrides/`, lembre-se de que overrides locais têm prioridade maior que presets. Ver `docs/ADOCAO.md` para detalhes de prioridade, atualização e remoção.
+
+## Estrutura do repositório
+
+| Diretório / Arquivo | Descrição |
+|---|---|
+| `preset.yml` | Manifesto oficial do preset (ID `cemg-speckit-preset`, versão `1.0.0` e lista das 24 contribuições). |
+| `commands/` | Os 10 comandos/skills do Spec Kit (`constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `checklist`, `implement`, `converge` e `taskstoissues`) com o contrato obrigatório CEMG. |
+| `templates/` | 14 templates (Markdown e JSON) para especificação, plano, tasks, evidências de validação/review, descrição de PR, roteiros DEV/UAT, aceite e registro de impossibilidade. |
+| `policies/` | Políticas normativas de qualidade (`QUALIDADE.md`), condições de passagem (`PASSAGENS.md`), divisão de PRs (`POLITICA-PRS.md`), execução reproduzível (`EXECUCAO-REPRODUZIVEL.md`) e requisitos de gates (`gate-requirements.json`). |
+| `tools/` | Utilitários em Python para verificação de prontidão e hashes (`check_gate.py`), coleta auditável de execução de testes (`record_test.py`) e integridade do pacote (`verify_package.py`). |
+| `tests/` | Suíte automatizada de testes de unidade/integração dos gates (`test_gate.py`). |
+| `examples/` | Exemplo de workflow de CI (`quality-gates.yml`) e exemplos didáticos de história e divisão de PRs (`US1-cadastro.md`, `US1-prs.md`). |
+| `docs/` | Guias de adoção (`ADOCAO.md`), controles (`CONTROLES.md`), execução (`EXECUCAO.md`), versionamento (`VERSIONAMENTO.md`), relatórios de validação (`VALIDACAO.md`, `VALIDACAO.json`), proveniência (`PROVENIENCIA.json`) e histórico (`CHANGELOG.md`). |
+| `checksums.json` | Manifesto de integridade SHA-256 de todos os arquivos distribuídos no pacote. |
+| `LICENSE.txt` / `NOTICE.md` | Termos de licenciamento do preset e aviso de atribuição ao GitHub Spec Kit (`LICENSE-SPEC-KIT.txt`). |
+
+## Verificação de integridade e testes do pacote
+
+Para validar a integridade dos hashes (`checksums.json`) e executar a suíte de 20 testes automatizados dos gates localmente:
+
+```powershell
+# Verificar integridade de todos os arquivos do pacote contra preset.yml e checksums.json
+python tools/verify_package.py
+
+# Executar a suíte de testes automatizados dos gates de qualidade
+python -m unittest discover -s tests
+```
+
+*(Caso `python` não esteja no `PATH` no Windows, utilize `py tools/verify_package.py` e `py -m unittest discover -s tests`).*
+
+## Escopo da garantia
+
+O relatório de validação distingue instalação/resolução de execução funcional.
+O smoke test não comprova que uma IA cumprirá todo o processo em um projeto real.
+Planejar um piloto com a equipe. Não inclui ativação automática de CI, proteção de
+branch, publicação remota nem automatização de abertura ou merge de PRs.
+
+## Versões e convivência
+
+O ID permanece `cemg-speckit-preset`. A pasta ou arquivo ZIP de distribuição pode
+incluir `1.0.0` para identificar a release. Projetos diferentes podem adotar
+releases diferentes; no mesmo projeto, manter uma única versão ativa. Ver
+`docs/VERSIONAMENTO.md` e `docs/VALIDACAO.md`.
+
+## Controles e execução reproduzível
+
+Esta versão consolida condições obrigatórias de passagem, esclarecimentos sem
+quota artificial, análise impeditiva, review mínimo e roteiros com estados
+separados para DEV (Homologação) e Usuário Final (Produção), além de verificador
+local de registros, coletor de execução, exemplo de CI e guia de proteção de branch.
+Esses controles de CI e repositório não são ativados automaticamente. Ver
+`docs/CONTROLES.md` e `docs/TABELA-REVISAO.md`.
+
+A política de execução exige acionar o comportamento real do produto e observar
+o resultado com ou sem tela. Quando houver impedimento técnico real no ambiente
+do DEV, ele pode confirmar a impossibilidade e decidir explicitamente entre
+`AGUARDAR`, `REJEITAR` ou `ACEITAR_COM_RESSALVAS`, usando modelos Markdown/JSON
+e verificação estrutural específica sem converter impossibilidade em teste aprovado.
+Ver `policies/EXECUCAO-REPRODUZIVEL.md` e `docs/EXECUCAO.md`.
+
+## Autor e contato
 
 <p align="center">
-  <img src="docs/assets/cemgspec-author.svg" alt="Carlos Wagner G. Bittencourt — Autoria e desenvolvimento do CEMG Spec" width="100%" />
+  <img src="docs/assets/autor.png" alt="Autoria e desenvolvimento por Carlos Wagner G. Bittencourt" width="100%">
 </p>
 
 <p align="center">
-  <a href="mailto:wagner@cemg-tecinfo.com"><img src="docs/assets/cemgspec-contact-email.svg" alt="Enviar e-mail para wagner@cemg-tecinfo.com" width="49%" /></a>
-  <a href="https://www.linkedin.com/in/carlos-wagner-g-bittencourt-847902114/"><img src="docs/assets/cemgspec-contact-linkedin.svg" alt="Acessar o perfil de Carlos Wagner G. Bittencourt no LinkedIn" width="49%" /></a>
+  <a href="mailto:wagner@cemg-tecinfo.com"><img src="docs/assets/contato-email.png" alt="Enviar e-mail para wagner@cemg-tecinfo.com" width="48%"></a>
+  <a href="https://br.linkedin.com/in/carlos-wagner-g-bittencourt-847902114"><img src="docs/assets/contato-linkedin.png" alt="Perfil de Carlos Wagner G. Bittencourt no LinkedIn" width="48%"></a>
 </p>
 
-No aplicativo, acesse **Sobre o CEMG Spec**, no rodapé do menu lateral, para consultar a versão, autoria, contatos e licença completa.
-
----
-
-## Licença
-
-**Licença MIT · Copyright (c) 2026 Carlos Wagner G. Bittencourt**
-
-Uso, modificação e distribuição permitidos conforme os termos da [licença MIT](LICENSE), com preservação dos avisos de direitos autorais e de permissão. O software é fornecido **“como está”, sem garantias**, conforme o texto integral da licença.
+## Licenciamento
+- **Licença do preset:** uso gratuito sob licença própria, com restrição de redistribuição das contribuições CEMG, conforme [LICENSE.txt](LICENSE.txt). As partes de terceiros preservam suas próprias licenças, incluindo a MIT do GitHub Spec Kit; consulte [NOTICE.md](NOTICE.md) e [LICENSE-SPEC-KIT.txt](LICENSE-SPEC-KIT.txt). As permissões previstas nos Termos do GitHub para repositórios públicos permanecem ressalvadas na licença.
+- **Componentes de terceiros (`LICENSE-SPEC-KIT.txt` e `NOTICE.md`)**: Os snapshots base em `commands/speckit.*.md` derivam do GitHub Spec Kit 1.1.3 (Copyright (c) GitHub, Inc., sob licença MIT).
