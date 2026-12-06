@@ -22,6 +22,27 @@ dotnet publish (Join-Path $repoRoot "CemgSpec\CemgSpec.csproj") `
     -o $publishDir `
     --nologo
 
+if ($LASTEXITCODE -ne 0) { throw "Falha no dotnet publish; instalador nao sera gerado." }
+
+# Entregar a licenca propria junto com os avisos acessiveis pela tela Sobre.
+Copy-Item (Join-Path $repoRoot "LICENSE") (Join-Path $publishDir "LICENSE.txt") -Force
+$requiredNotices = @(
+    "LICENSE.txt",
+    "wwwroot\licenses\MIT.txt",
+    "wwwroot\licenses\THIRD-PARTY-NOTICES-DOTNET.txt",
+    "wwwroot\lib\preview\vendor\THIRD-PARTY-NOTICES.txt"
+)
+foreach ($notice in $requiredNotices) {
+    $noticePath = Join-Path $publishDir $notice
+    if (-not (Test-Path -LiteralPath $noticePath -PathType Leaf)) {
+        throw "Aviso obrigatorio ausente do publish: $notice"
+    }
+    if ((Get-Item -LiteralPath $noticePath).Length -eq 0) {
+        throw "Aviso obrigatorio vazio no publish: $notice"
+    }
+}
+# Esta verificacao nao substitui o inventario do runtime nem a conferencia EPL.
+
 Copy-Item $icoPath (Join-Path $publishDir "cemgspec.ico") -Force
 
 $docsOut = Join-Path $publishDir "docs"
