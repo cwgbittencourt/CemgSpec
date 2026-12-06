@@ -37,6 +37,12 @@ Consulte as [instruções de instalação e adoção do preset](https://github.c
 
 O CEMG Spec consulta os registros disponíveis; aplicar o preset não comprova, por si só, que a implementação atende aos requisitos.
 
+### Veja a rastreabilidade em um exemplo executável
+
+Use um projeto de demonstração para abrir o requisito no CemgSpec e seguir os vínculos até o plano, as tarefas, o teste e o registro de aceite. O tutorial mostra como gerar esses artefatos com o preset e como revisá-los no painel técnico e na visão de negócio.
+
+[Seguir o tutorial do requisito ao aceite](https://github.com/cwgbittencourt/cemg-speckit-preset/blob/main/docs/tutorial-requisito-ao-aceite.md)
+
 ### Dupla Perspectiva de Governança
 
 | Dimensão | Visão Técnica *(Engenharia / QA / Arquitetura)* | Visão de Negócio *(BA / PO / Diretoria)* |
