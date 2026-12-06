@@ -122,3 +122,6 @@ In the application, the **Sobre o CEMG Spec** page shows the version, credits, c
 ## License
 
 CemgSpec is distributed under the [MIT license](LICENSE). It is provided as is, subject to the terms and notices in the license file.
+
+The MIT license applies to the material covered by [LICENSE](LICENSE). The preset in `.specify/presets/cemg-speckit-preset/` is free to use under a custom license that restricts redistribution of its CEMG contributions; see the [preset license](.specify/presets/cemg-speckit-preset/LICENSE.txt). Third-party libraries retain their own licenses. See the [.NET notices](CemgSpec/wwwroot/licenses/THIRD-PARTY-NOTICES-DOTNET.txt) and [JavaScript notices](CemgSpec/wwwroot/lib/preview/vendor/THIRD-PARTY-NOTICES.txt).
+
