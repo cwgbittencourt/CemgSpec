@@ -1,36 +1,88 @@
-LICENÇA DE USO SEM REDISTRIBUIÇÃO — CEMG SPEC KIT PRESET
+LICENÇA DE USO GRATUITO COM RESTRIÇÃO DE REDISTRIBUIÇÃO
+CEMG SPEC KIT PRESET — versão 1.1 da licença
 
 Copyright (c) 2026 Carlos Wagner G. Bittencourt.
-Todos os direitos reservados.
+Todos os direitos sobre as contribuições próprias são reservados, salvo as
+permissões expressamente concedidas abaixo.
 
-1. CONCESSÃO DE USO
-É concedida permissão, gratuitamente, a qualquer pessoa ou organização que
-obtenha uma cópia deste software, templates, políticas, scripts e arquivos de
-documentação associados (o "Software") diretamente do autor, para utilizar o
-Software sem restrições em seus próprios projetos e ambientes de desenvolvimento
-(pessoais, acadêmicos ou comerciais), incluindo o direito de instalar, executar
-e adaptar os artefatos gerados dentro de seus próprios repositórios de projeto.
+1. ALCANCE
+Esta licença aplica-se exclusivamente às contribuições originais de Carlos
+Wagner G. Bittencourt no cemg-speckit-preset, incluindo políticas, scripts,
+templates, documentação e adições autorais aos comandos, na medida em que
+sejam protegidas por direitos autorais e de sua titularidade.
+Essas contribuições são denominadas, abaixo, "Material CEMG".
 
-2. RESTRIÇÃO DE REDISTRIBUIÇÃO
-É expressamente PROIBIDA a distribuição, redistribuição, sublicenciamento,
-venda, publicação pública, espelhamento ou disponibilização deste Software
-(integral ou parcialmente, original ou modificado) a terceiros, seja como
-pacote, preset, template ou biblioteca, sem a autorização prévia, expressa e
-por escrito do autor (Carlos Wagner G. Bittencourt).
+Esta licença não substitui nem restringe licenças de componentes de terceiros.
+Nos arquivos que reúnam material de origens diferentes, cada licença aplica-se
+à parte correspondente. Não se exige esta licença para exercer direitos que
+a lei ou a licença do respectivo titular já conceda sobre material de terceiros.
 
-3. ATRIBUIÇÃO E COMPONENTES DE TERCEIROS
-Os avisos de direitos autorais acima e esta permissão devem ser mantidos em
-todas as cópias autorizadas do Software. Os arquivos em `commands/speckit.*.md`
-contêm partes derivadas do projeto GitHub Spec Kit (Copyright (c) GitHub, Inc.),
-cujo conteúdo original permanece regido pela licença MIT incluída no arquivo
-`LICENSE-SPEC-KIT.txt`.
+2. USO GRATUITO AUTORIZADO
+Qualquer pessoa ou organização que obtenha o Material CEMG diretamente do
+autor ou de seus canais oficiais pode, gratuitamente, instalar, executar,
+estudar e usar esse material em seus próprios projetos e ambientes pessoais,
+acadêmicos ou comerciais. Pode fazer as cópias necessárias a esse uso e ao
+backup e adaptar o material para uso interno nesses projetos e ambientes.
 
-4. ISENÇÃO DE GARANTIAS E LIMITAÇÃO DE RESPONSABILIDADE ("COMO ESTÁ" / "AS IS")
-O SOFTWARE É FORNECIDO "COMO ESTÁ" ("AS IS"), SEM GARANTIA DE QUALQUER TIPO,
-EXPRESSA OU IMPLÍCITA, INCLUINDO, MAS NÃO SE LIMITANDO ÀS GARANTIAS DE
-COMERCIALIZAÇÃO, ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA E NÃO VIOLAÇÃO. EM
-NENHUMA CIRCUNSTÂNCIA O AUTOR (CARLOS WAGNER G. BITTENCOURT) OU OS DETENTORES
-DOS DIREITOS AUTORAIS SERÃO RESPONSÁVEIS POR QUALQUER REIVINDICAÇÃO, DANO OU
-OUTRA RESPONSABILIDADE, SEJA EM AÇÃO DE CONTRATO, ATO ILÍCITO OU DE OUTRA
-FORMA, DECORRENTE DE, FORA DE OU EM CONEXÃO COM O SOFTWARE OU O USO OU OUTRAS
-OPERAÇÕES NO SOFTWARE.
+O uso do preset não transfere ao autor direitos sobre o código, os dados,
+as decisões ou os documentos criados pelo usuário. O usuário pode usar e
+distribuir os resultados de seu próprio trabalho. Se esses resultados
+reproduzirem partes protegidas do Material CEMG, essas partes continuam
+sujeitas a esta licença. A permissão de usar o preset não constitui, por si
+só, permissão para redistribuir seus templates, políticas, scripts ou textos.
+Direitos sobre material de terceiros permanecem sujeitos à seção 4.
+
+3. REDISTRIBUIÇÃO DO MATERIAL CEMG
+Fora das permissões das seções 2, 4 e 5 e dos usos permitidos por lei, a
+distribuição, redistribuição, sublicença, venda, publicação ou disponibilização
+a terceiros do Material CEMG, integral ou parcial, original ou modificado,
+depende de autorização prévia, expressa e escrita do titular.
+Isso inclui sua disponibilização como pacote, preset, template, biblioteca
+ou espelho e sua inclusão em outro produto ou repositório distribuído.
+Esta restrição refere-se somente ao Material CEMG; não alcança conteúdo de
+terceiros ou trabalho independente do usuário.
+
+4. GITHUB SPEC KIT E OUTROS COMPONENTES DE TERCEIROS
+Os arquivos commands/speckit.*.md incluem conteúdo originado do GitHub Spec Kit,
+Copyright GitHub, Inc., sob a licença MIT reproduzida integralmente em
+LICENSE-SPEC-KIT.txt. Os direitos de usar, copiar, modificar, publicar,
+distribuir, sublicenciar e vender esse conteúdo original são os concedidos
+pela MIT, sujeitos às condições dessa licença, inclusive preservação dos
+avisos de copyright e permissão.
+As adições autorais CEMG permanecem sujeitas a esta licença, sem reduzir os
+direitos concedidos pela MIT sobre o conteúdo original. Outros componentes
+de terceiros, se presentes, permanecem regidos pelas respectivas licenças.
+Em caso de conflito sobre material de terceiro, prevalece a licença desse
+material. A origem e os avisos aplicáveis devem ser preservados.
+
+5. HOSPEDAGEM PÚBLICA NO GITHUB
+Esta licença não limita as permissões concedidas ao GitHub e aos usuários
+pelos Termos de Serviço aplicáveis à hospedagem de repositórios públicos,
+inclusive visualização, uso pelo serviço e reprodução por fork dentro dele.
+Essas permissões não constituem autorização geral, por esta licença, para
+redistribuir o Material CEMG fora do alcance desses termos.
+
+6. AVISOS E IDENTIFICAÇÃO
+As cópias autorizadas do Material CEMG devem preservar o aviso de copyright,
+esta licença e o NOTICE.md. Nas cópias que incluam conteúdo de terceiros,
+devem ser mantidos os avisos e textos exigidos pelas respectivas licenças,
+inclusive LICENSE-SPEC-KIT.txt quando aplicável.
+Esta licença não concede direito de apresentar uma versão modificada como
+oficial nem de alegar patrocínio, certificação ou endosso do autor, do GitHub
+ou de qualquer terceiro. Direitos de marca permanecem com seus titulares.
+
+7. AUSÊNCIA DE GARANTIAS E LIMITAÇÃO DE RESPONSABILIDADE
+NA MEDIDA PERMITIDA PELA LEGISLAÇÃO APLICÁVEL, O MATERIAL CEMG É FORNECIDO
+"COMO ESTÁ", SEM GARANTIAS EXPRESSAS OU IMPLÍCITAS, INCLUSIVE DE
+COMERCIALIZAÇÃO, ADEQUAÇÃO A UMA FINALIDADE OU NÃO VIOLAÇÃO DE DIREITOS.
+NA MESMA MEDIDA, O AUTOR NÃO RESPONDE POR REIVINDICAÇÕES, DANOS OU OUTRAS
+RESPONSABILIDADES DECORRENTES DO USO DO MATERIAL, EM CONTRATO, ATO ILÍCITO
+OU OUTRO FUNDAMENTO. NADA NESTA LICENÇA EXCLUI RESPONSABILIDADES OU
+DIREITOS QUE NÃO POSSAM SER EXCLUÍDOS POR LEI.
+
+8. DIREITOS ANTERIORES E AUTORIZAÇÕES ESPECÍFICAS
+Esta versão não revoga permissões validamente concedidas sob licenças
+anteriores ou autorizações específicas. Direitos não concedidos nesta
+licença permanecem reservados, observadas as exceções legais e as licenças
+de terceiros. Autorizações adicionais devem ser obtidas do titular antes
+do uso que as exija.
