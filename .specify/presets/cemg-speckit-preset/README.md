@@ -247,5 +247,5 @@ Ver `policies/EXECUCAO-REPRODUZIVEL.md` e `docs/EXECUCAO.md`.
 ## Autor e Licenciamento
 
 - **Autor**: Carlos Wagner G. Bittencourt
-- **Licença do preset (`LICENSE.txt`)**: Uso livre em projetos próprios, **proibida a distribuição ou redistribuição por terceiros** sem autorização expressa do autor. O software é disponibilizado **"COMO ESTÁ" ("AS IS")**, sem garantias de qualquer tipo, não se responsabilizando o autor por quaisquer danos decorrentes do seu uso.
+- **Licença do preset:** uso gratuito sob licença própria, com restrição de redistribuição das contribuições CEMG, conforme [LICENSE.txt](LICENSE.txt). As partes de terceiros preservam suas próprias licenças, incluindo a MIT do GitHub Spec Kit; consulte [NOTICE.md](NOTICE.md) e [LICENSE-SPEC-KIT.txt](LICENSE-SPEC-KIT.txt). As permissões previstas nos Termos do GitHub para repositórios públicos permanecem ressalvadas na licença.
 - **Componentes de terceiros (`LICENSE-SPEC-KIT.txt` e `NOTICE.md`)**: Os snapshots base em `commands/speckit.*.md` derivam do GitHub Spec Kit 1.1.3 (Copyright (c) GitHub, Inc., sob licença MIT).
