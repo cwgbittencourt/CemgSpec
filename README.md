@@ -6,7 +6,7 @@
 
 <br />
 
-[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%2F11%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](installer/CemgSpec-Setup.exe)
+[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%2F11%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/cwgbittencourt/CemgSpec/releases/download/v1.1.0/CemgSpec-Setup.exe)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20Self--Contained-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](CemgSpec/CemgSpec.csproj)
 [![SpecKit](https://img.shields.io/badge/Preset-cemg--speckit--preset%201.0.0-7C3AED?style=for-the-badge)](#visão-geral)
 [![Segurança](https://img.shields.io/badge/Origem-100%25%20Somente%20Leitura-10B981?style=for-the-badge)](#arquitetura-e-fronteira-de-segurança)
@@ -134,7 +134,7 @@ flowchart LR
 
 O **CEMG Spec** conta com um instalador gráfico de arquivo único que **não requer privilégios de Administrador** e **não exige instalação prévia do .NET**:
 
-1. Baixe ou execute o instalador **1.1.0 · Build 1** incluído no projeto: **[`installer/CemgSpec-Setup.exe`](installer/CemgSpec-Setup.exe)**.
+1. Baixe o instalador **1.1.0 · Build 1** pela Release v1.1.0: **[`CemgSpec-Setup.exe`](https://github.com/cwgbittencourt/CemgSpec/releases/download/v1.1.0/CemgSpec-Setup.exe)**.
 2. Na tela do instalador, mantenha marcadas as opções desejadas:
    - ☑ *Criar atalho com ícone CS na Área de Trabalho e no Menu Iniciar*
    - ☑ *Iniciar o CEMG Spec em segundo plano (ícone CS perto do relógio) e abrir navegador*
@@ -177,7 +177,7 @@ o título do instalador e a identificação de desinstalação do Windows.
 
 O build gera `installer/dist/CemgSpec-Setup-1.1.0-build1.exe` e tenta atualizar o alias
 `installer/dist/CemgSpec-Setup.exe`; se esse arquivo estiver em uso, utilize o nome versionado.
-O instalador incluído no repositório é `installer/CemgSpec-Setup.exe`.
+Os instaladores são distribuídos pelas [Releases](https://github.com/cwgbittencourt/CemgSpec/releases/tag/v1.1.0) e não são versionados no Git. Uma cópia local pode permanecer em `installer/CemgSpec-Setup.exe`, ignorada pelo Git.
 Para a próxima entrega, atualize `Version` e/ou `BuildNumber` na fonte única e revise as referências
 documentais da entrega atual. Não altere versões de dependências, do preset ou evidências históricas
 como se fossem versões do aplicativo.

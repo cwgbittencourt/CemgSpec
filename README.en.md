@@ -82,7 +82,7 @@ flowchart LR
 
 ### Option 1 — Windows installer
 
-1. Use the **1.1.0 · Build 1** installer included in the project: [CemgSpec-Setup.exe](installer/CemgSpec-Setup.exe). The self-contained installer runs without administrator privileges or a separate .NET installation.
+1. Download the **1.1.0 · Build 1** installer from Release v1.1.0: [CemgSpec-Setup.exe](https://github.com/cwgbittencourt/CemgSpec/releases/download/v1.1.0/CemgSpec-Setup.exe). The self-contained installer runs without administrator privileges or a separate .NET installation.
 2. Choose whether to add shortcuts and start CemgSpec in the background, then click the install button.
 3. The installer uses `%LOCALAPPDATA%\Programs\CemgSpec`. Open the application at `http://127.0.0.1:5187` or use the shortcut. The system tray menu lets you open the browser or exit the application.
 
@@ -99,7 +99,7 @@ powershell -ExecutionPolicy Bypass -File .\installer\Build-Installer.ps1
 
 The installer build writes `installer/dist/CemgSpec-Setup-1.1.0-build1.exe` and attempts to update
 the `installer/dist/CemgSpec-Setup.exe` alias. If the alias is in use, use the versioned file.
-The repository installer is `installer/CemgSpec-Setup.exe`.
+Installers are distributed through [Releases](https://github.com/cwgbittencourt/CemgSpec/releases/tag/v1.1.0) and are not tracked in Git. A local copy may remain at `installer/CemgSpec-Setup.exe`, ignored by Git.
 
 ### Version and build identity
 
