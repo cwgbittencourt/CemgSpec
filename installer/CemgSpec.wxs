@@ -1,0 +1,27 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="CemgSpec" Manufacturer="Carlos Wagner G. Bittencourt"
+           Version="$(Version)" UpgradeCode="{A1D40B2A-191E-49BA-8E87-CEE1075F7BF3}"
+           Scope="perUserOrMachine">
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="Uma versão mais recente do CemgSpec já está instalada." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="CemgSpecIcon" SourceFile="!(bindpath.payload)\cemgspec.ico" />
+    <Property Id="ARPPRODUCTICON" Value="CemgSpecIcon" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="CemgSpec MSI" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="CemgSpec" Title="CemgSpec">
+      <Files Directory="INSTALLFOLDER" Include="!(bindpath.payload)\**">
+        <Exclude Files="!(bindpath.payload)\CemgSpec-Launcher.exe" />
+      </Files>
+      <Component Id="Launcher" Directory="INSTALLFOLDER">
+        <File Id="LauncherExe" Source="!(bindpath.payload)\CemgSpec-Launcher.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="CemgSpec (MSI)"
+                    WorkingDirectory="INSTALLFOLDER" Advertise="yes" />
+        </File>
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

@@ -130,57 +130,24 @@ flowchart LR
 
 ## Como Instalar e Executar no Windows
 
-### Opção 1 — Instalador Gráfico Único (`CemgSpec-Setup.exe`) *(Recomendado)*
+### Opção 1 — Pacote MSI do Windows
 
-O **CEMG Spec** conta com um instalador gráfico de arquivo único que **não requer privilégios de Administrador** e **não exige instalação prévia do .NET**:
+As versões com distribuição MSI são publicadas nas [Releases](https://github.com/cwgbittencourt/CemgSpec/releases). O pacote Windows x64 inclui o runtime do .NET. Após instalar, abra **CemgSpec (MSI)** pelo Menu Iniciar.
 
-1. Baixe o instalador **1.2.0 · Build 1** pela Release v1.2.0: **[`CemgSpec-Setup.exe`](https://github.com/cwgbittencourt/CemgSpec/releases/download/v1.2.0/CemgSpec-Setup.exe)**.
-2. Na tela do instalador, mantenha marcadas as opções desejadas:
-   - ☑ *Criar atalho com ícone CS na Área de Trabalho e no Menu Iniciar*
-   - ☑ *Iniciar o CEMG Spec em segundo plano (ícone CS perto do relógio) e abrir navegador*
-3. Clique em **Instalar agora**.
-4. O aplicativo será instalado em `%LOCALAPPDATA%\Programs\CemgSpec` e abrirá automaticamente no navegador em `http://127.0.0.1:5187`.
+O Windows Installer gerencia as atualizações entre versões MSI e a desinstalação em **Configurações → Aplicativos → Aplicativos instalados → CemgSpec**. Feche o CemgSpec antes de atualizar ou remover. Projetos e relatórios salvos ficam fora da pasta do aplicativo.
 
-> [!TIP]
-> **Execução Invisível em Segundo Plano (Sem Janela Preta de Prompt):**  
-> Ao iniciar o **CEMG Spec** pelo atalho da Área de Trabalho ou Menu Iniciar, o programa roda silenciosamente em segundo plano e posiciona o ícone **`CS ✓` na bandeja do sistema (perto do relógio do Windows)**.  
-> Clique com o **botão direito** no ícone **`CS ✓`** perto do relógio para **Abrir o CEMG Spec no navegador** ou **Encerrar o CEMG Spec**.
+A distribuição EXE até a versão 1.2.0 usa uma instalação independente. Para migrar, feche a edição anterior, instale o MSI e remova a edição anterior pelo procedimento da release que a instalou. O MSI usa a pasta `CemgSpec MSI`, para que o desinstalador antigo não remova os arquivos novos. Se a remoção legada estiver bloqueada pelo antivírus, mantenha a edição antiga fechada e trate o alerta com o fornecedor.
 
-#### Como Desinstalar no Windows
-Você pode desinstalar o **CEMG Spec** a qualquer momento por qualquer um dos 3 caminhos abaixo (seus projetos e relatórios salvos permanecem intactos):
-1. **Configurações do Windows:** *Configurações → Aplicativos → Aplicativos instalados → CEMG Spec → Desinstalar*.
-2. **Menu Iniciar:** *Menu Iniciar → Todos os aplicativos → CEMG Spec → Desinstalar CEMG Spec*.
-3. **Pelo próprio `CemgSpec-Setup.exe`:** Abra o instalador e clique no botão vermelho **Desinstalar versão atual**.
+### Opção 2 — Executar via código-fonte ou gerar o MSI
 
----
-
-### Opção 2 — Compilar o Instalador ou Executar via Código-Fonte (.NET 10 SDK)
-
-Em uma estação de desenvolvimento Windows x64 com o **.NET 10 SDK**:
+No Windows x64, com SDK do .NET 10, Node.js e [WiX CLI 6.0.2](https://www.nuget.org/packages/wix/6.0.2):
 
 ```powershell
-# Executar diretamente em modo desenvolvimento (abrindo o navegador):
 dotnet run --project .\CemgSpec\CemgSpec.csproj -- --open-browser
-
-# Ou gerar o instalador da versão atual (installer/dist/CemgSpec-Setup-1.2.0-build1.exe):
-powershell -ExecutionPolicy Bypass -File .\installer\Build-Installer.ps1
+.\installer\Build-Installer.ps1 -Wix <caminho-do-wix.exe>
 ```
 
----
-
-### Identificação da versão e do build
-
-A fonte única é `CemgSpec/CemgSpec.csproj`: `Version=1.2.0` e `BuildNumber=1`.
-O aplicativo usa `ProductIdentity` para exibir **Versão 1.2.0 · Build 1** no rodapé e na tela Sobre.
-O script do instalador avalia essas mesmas propriedades para gerar os metadados `1.2.0.1` / `1.2.0+build.1`,
-o título do instalador e a identificação de desinstalação do Windows.
-
-O build gera `installer/dist/CemgSpec-Setup-1.2.0-build1.exe` e tenta atualizar o alias
-`installer/dist/CemgSpec-Setup.exe`; se esse arquivo estiver em uso, utilize o nome versionado.
-Os instaladores são distribuídos pelas [Releases](https://github.com/cwgbittencourt/CemgSpec/releases/tag/v1.2.0) e não são versionados no Git. Uma cópia local pode permanecer em `installer/CemgSpec-Setup.exe`, ignorada pelo Git.
-Para a próxima entrega, atualize `Version` e/ou `BuildNumber` na fonte única e revise as referências
-documentais da entrega atual. Não altere versões de dependências, do preset ou evidências históricas
-como se fossem versões do aplicativo.
+O build usa a versão do `CemgSpec/CemgSpec.csproj` e gera `installer/dist/<versão>/CemgSpec-<versão>-win-x64.msi` e seu SHA-256. Um aumento de versão é necessário para atualizar pelo MSI.
 
 ## Como Utilizar o Programa (Passo a Passo)
 
