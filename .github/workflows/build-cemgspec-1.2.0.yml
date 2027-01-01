@@ -1,0 +1,59 @@
+name: Build CemgSpec 1.2.0 installer
+
+on:
+  push:
+    branches: [release-build/cemgspec-v1.2.0]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-installer:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c301c1eb19cfff397718e89e2c33452b2d2c5b6f
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.405'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Windows installer
+        shell: pwsh
+        run: ./installer/Build-Installer.ps1
+      - name: Validate installer and prepare release files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dist = './installer/dist'
+          $setup = Join-Path $dist 'CemgSpec-Setup.exe'
+          $receipt = Get-Content -LiteralPath (Join-Path $dist 'build-receipt.json') -Raw | ConvertFrom-Json
+          $published = Join-Path $dist 'CemgSpec-win-x64'
+          $build = Get-Content -LiteralPath (Join-Path $published 'BUILD-INFO.json') -Raw | ConvertFrom-Json
+          $sha256 = (Get-FileHash -LiteralPath $setup).Hash.ToLowerInvariant()
+          if ($receipt.productVersion -ne '1.2.0' -or $receipt.buildNumber -ne '1' -or
+              (Get-Item -LiteralPath $setup).VersionInfo.FileVersion -ne '1.2.0.1' -or
+              $receipt.sourceCommit -ne 'c301c1eb19cfff397718e89e2c33452b2d2c5b6f' -or
+              $receipt.sha256 -ne $sha256 -or $build.workingTreeStatus -or $build.localInstallationRequested) {
+              throw 'Installer version, hash, or provenance failed validation.'
+          }
+          python -B ./installer/verify_payload.py $setup $published
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Set-Content -LiteralPath (Join-Path $dist 'SHA256SUMS.txt') -Value "$sha256  CemgSpec-Setup.exe" -Encoding ascii
+      - name: Run regression tests
+        run: dotnet test ./tests/CemgSpec.Tests/CemgSpec.Tests.csproj -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CemgSpec-1.2.0-win-x64
+          if-no-files-found: error
+          path: |
+            installer/dist/CemgSpec-Setup.exe
+            installer/dist/SHA256SUMS.txt
+            installer/dist/build-receipt.json
