@@ -216,6 +216,7 @@
                             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                                 <select aria-label="Gravidade" value="@(selectedSeverity?.ToString() ?? "")" @onchange="OnSeverityChanged" disabled="@(defaultOccurrencesCount == 0 && selectedSeverity is null && selectedSituation is null)">
                                     <option value="">Gravidade: Todas</option>
+                                    <option value="@DocumentaryOccurrenceSeverity.Critical">Crítica</option>
                                     <option value="@DocumentaryOccurrenceSeverity.High">Alta</option>
                                     <option value="@DocumentaryOccurrenceSeverity.Medium">Média</option>
                                     <option value="@DocumentaryOccurrenceSeverity.Low">Baixa</option>
@@ -224,6 +225,8 @@
                                 <select aria-label="Situação" value="@(selectedSituation ?? "")" @onchange="OnSituationChanged" disabled="@(defaultOccurrencesCount == 0 && selectedSeverity is null && selectedSituation is null)">
                                     <option value="">Situação: Todas</option>
                                     <option value="Impedimento">Impedimento</option>
+                                    <option value="Aberto">Aberto</option>
+                                    <option value="Resolvido">Resolvido</option>
                                     <option value="Sem vínculo">Sem vínculo</option>
                                     <option value="Ambíguo">Ambíguo</option>
                                     <option value="Não verificada">Não verificada</option>
@@ -498,6 +501,7 @@
 
     private static string SeverityLabel(DocumentaryOccurrenceSeverity severity) => severity switch
     {
+        DocumentaryOccurrenceSeverity.Critical => "Crítica",
         DocumentaryOccurrenceSeverity.High => "Alta",
         DocumentaryOccurrenceSeverity.Medium => "Média",
         DocumentaryOccurrenceSeverity.Low => "Baixa",

@@ -360,6 +360,11 @@ public sealed partial class DocumentaryDashboardService
         {
             using var doc = JsonDocument.Parse(text);
             var root = doc.RootElement;
+            if (IsAnalysisRecord(feature, entry))
+            {
+                ParseAnalysisRecord(root, feature, entry, gates, occurrences, freshness);
+                return;
+            }
             if (root.ValueKind != JsonValueKind.Object) return;
 
             var stage = root.TryGetProperty("stage", out var stageEl) && stageEl.ValueKind == JsonValueKind.String
@@ -430,6 +435,12 @@ public sealed partial class DocumentaryDashboardService
         }
         catch (JsonException)
         {
+            if (IsAnalysisRecord(feature, entry))
+            {
+                ParseAnalysisRecord(default, feature, entry, gates, occurrences, freshness);
+                return;
+            }
+
             occurrences.Add(new(
                 Guid.NewGuid(), feature.FeatureId, feature.Title,
                 DocumentaryOccurrenceCategory.InvalidReference,

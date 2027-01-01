@@ -129,6 +129,48 @@ public sealed class DocumentaryProgressTests
         Assert.Equal(updated, File.ReadAllText(tasksPath));
     }
 
+    [Theory]
+    [InlineData("BLOCKED", "[\"C1\"]", false)]
+    [InlineData("READY", "[]", true)]
+    public void AnalysisFindingsKeepStructuralGateSeparateAndRejectInconsistentBlockers(
+        string recordedState, string recordedBlockers, bool inconsistent)
+    {
+        using var fixture = TempDocumentaryOrigin.Create();
+        File.WriteAllText(Path.Combine(fixture.Origin, "specs", "001-demo", "verification", "analysis-findings.json"), $$"""
+            {
+              "schema_version": 1, "stage": "analysis", "revision": "candidate-1",
+              "state": "{{recordedState}}", "blockers": {{recordedBlockers}},
+              "findings": [
+                {"id":"C1","severity":"CRITICAL","scope":"FR-001","status":"OPEN","blocking":true,"evidence":"spec.md:2","expected_action":"Add a task"},
+                {"id":"L1","severity":"LOW","scope":"US1","status":"OPEN","blocking":false,"evidence":"plan.md:1","expected_action":"Clarify wording"},
+                {"id":"H1","severity":"HIGH","scope":"US1","status":"RESOLVED","blocking":true,"evidence":"tasks.md:3","expected_action":"Verify coverage"}
+              ]
+            }
+            """);
+        using var catalog = new DocumentCatalog(Guid.NewGuid(), fixture.Origin);
+        var features = catalog.Features.Select(pair => new Feature(pair.Key, catalog.ProjectId, pair.Value, Path.GetFileName(pair.Value))).ToArray();
+        var service = new DocumentaryDashboardService();
+        var broker = new DocumentBroker(catalog);
+        var projection = service.Build(catalog, broker, features);
+
+        Assert.Contains(projection.RecordedGateStates, gate => gate.Stage == "spec" && gate.RecordedState == "READY");
+        var analysis = Assert.Single(projection.RecordedGateStates, gate => gate.Stage == "Análise para implementação");
+        Assert.Equal("BLOCKED", analysis.RecordedState);
+        Assert.Equal("candidate-1", analysis.Revision);
+        Assert.Contains("C1", analysis.Blockers);
+        Assert.Equal(inconsistent, projection.Occurrences.Any(item => item.Title == "Registro de análise inconsistente"));
+        Assert.Single(projection.Occurrences, item => item.Title.StartsWith("Achado C1") &&
+            item.Category == DocumentaryOccurrenceCategory.RecordedBlocker && item.Severity == DocumentaryOccurrenceSeverity.Critical);
+        Assert.Contains(projection.Occurrences, item => item.Title.StartsWith("Achado H1") &&
+            item.Category == DocumentaryOccurrenceCategory.AnalysisFinding && item.Situation == "Resolvido");
+
+        var filtered = service.Build(catalog, broker, features,
+            new DashboardFilter(Severity: DocumentaryOccurrenceSeverity.Low, Situation: "Aberto"));
+        var open = Assert.Single(filtered.Occurrences);
+        Assert.Contains("Achado L1", open.Title);
+        Assert.Contains("Clarify wording", open.Explanation);
+    }
+
     private sealed class TempDocumentaryOrigin : IDisposable
     {
         public string Root { get; } = Path.Combine(Path.GetTempPath(), "CemgSpec-T030-" + Guid.NewGuid().ToString("N"));

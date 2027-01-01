@@ -330,7 +330,8 @@
 }
 
 .state-pill.danger-pill,
-.sev-pill.high {
+.sev-pill.high,
+.sev-pill.critical {
     background: #3b2229;
     color: #f5a6b5;
 }

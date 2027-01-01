@@ -34,7 +34,8 @@ public enum DocumentaryOccurrenceSeverity
     High,
     Medium,
     Low,
-    Info
+    Info,
+    Critical
 }
 
 public enum DocumentaryOccurrenceCategory
@@ -46,7 +47,8 @@ public enum DocumentaryOccurrenceCategory
     DuplicateTaskId,
     UnverifiedCodeReference,
     InvalidReference,
-    MissingArtifact
+    MissingArtifact,
+    AnalysisFinding
 }
 
 public sealed record DocumentaryOccurrence(
