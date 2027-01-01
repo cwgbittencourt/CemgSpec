@@ -22,7 +22,7 @@ if ($productVersion -notmatch '^\d+\.\d+\.\d+$' -or $buildNumber -notmatch '^\d+
 }
 
 if (!$OutputDirectory) { $OutputDirectory = Join-Path $PSScriptRoot "dist/$productVersion" }
-$output = [IO.Path]::GetFullPath($OutputDirectory)
+$output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 New-Item -ItemType Directory -Path $output -Force | Out-Null
 $work = Join-Path $output ('build-' + [guid]::NewGuid().ToString('N'))
 $publishDir = Join-Path $work 'publish'
