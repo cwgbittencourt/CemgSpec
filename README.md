@@ -6,7 +6,7 @@
 
 <br />
 
-[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%2F11%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/cwgbittencourt/CemgSpec/releases/download/v1.2.0/CemgSpec-Setup.exe)
+[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%2F11%20(x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/cwgbittencourt/CemgSpec/releases/download/v1.2.1/CemgSpec-1.2.1-win-x64.msi)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20Self--Contained-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](CemgSpec/CemgSpec.csproj)
 [![SpecKit](https://img.shields.io/badge/Preset-cemg--speckit--preset%201.0.0-7C3AED?style=for-the-badge)](#visão-geral)
 [![Segurança](https://img.shields.io/badge/Origem-100%25%20Somente%20Leitura-10B981?style=for-the-badge)](#arquitetura-e-fronteira-de-segurança)
@@ -27,7 +27,7 @@
 
 ## Visão Geral
 
-**Versão atual: 1.2.0 · Build 1** — versão de arquivo Windows `1.2.0.1`. A identificação é exibida no rodapé e na tela **Sobre**.
+**Versão atual: 1.2.1 · Build 1** — versão de arquivo Windows `1.2.1.1`. A identificação é exibida no rodapé e na tela **Sobre**.
 
 O **CEMG Spec** é uma plataforma desktop para **Windows x64** voltada à **auditoria técnica e visão executiva de negócios com garantia 100% somente Leitura**, projetada para validar a conformidade documental, a rastreabilidade ponta a ponta de requisitos (`FR` / `NFR` / `RF` / `RNF`) e a prontidão executiva de projetos conduzidos com **SpecKit (`cemg-speckit-preset 1.0.0`)**.
 

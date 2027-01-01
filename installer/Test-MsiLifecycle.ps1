@@ -49,15 +49,21 @@ function Get-MsiProperty([string]$path, [string]$name) {
     $installer = New-Object -ComObject WindowsInstaller.Installer
     $database = $installer.OpenDatabase($path, 0)
     $view = $database.OpenView("SELECT ``Value`` FROM ``Property`` WHERE ``Property`` = '$name'")
-    $view.Execute()
+    $null = $view.Execute()
     $row = $view.Fetch()
     if (!$row) { throw "Propriedade MSI ausente: $name" }
-    $row.StringData(1)
+    return [string]$row.StringData(1)
 }
 
 $installDir = Join-Path $env:LOCALAPPDATA 'Programs/CemgSpec MSI'
 $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'CemgSpec (MSI).lnk'
-$registration = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
+function Test-Registration([string]$productCode) {
+    foreach ($hive in @('HKCU:', 'HKLM:')) {
+        $key = Join-Path $hive "Software\Microsoft\Windows\CurrentVersion\Uninstall\$productCode"
+        if (Test-Path -LiteralPath $key) { return $true }
+    }
+    return $false
+}
 $baselineCode = Get-MsiProperty $baseline 'ProductCode'
 $candidateCode = Get-MsiProperty $candidate 'ProductCode'
 $baselineVersion = Get-MsiProperty $baseline 'ProductVersion'
@@ -67,8 +73,8 @@ if ($baselineCode -eq $candidateCode -or [version]$baselineVersion -ge [version]
     throw 'Os pacotes precisam ser versões distintas da mesma família MSI.'
 }
 if ((Test-Path -LiteralPath $installDir) -or (Test-Path -LiteralPath $shortcut) -or
-    (Test-Path -LiteralPath (Join-Path $registration $baselineCode)) -or
-    (Test-Path -LiteralPath (Join-Path $registration $candidateCode))) {
+    (Test-Registration $baselineCode) -or
+    (Test-Registration $candidateCode)) {
     throw 'Já existe uma instalação MSI ou um atalho neste perfil. Use um perfil limpo.'
 }
 
@@ -81,24 +87,24 @@ $observed = [ordered]@{
 try {
     Invoke-Installer /i $baseline '01-install'
     Assert-Installed "$baselineVersion.1"
-    if (!(Test-Path -LiteralPath (Join-Path $registration $baselineCode))) {
+    if (!(Test-Registration $baselineCode)) {
         throw 'O MSI de base não foi registrado para o usuário de teste.'
     }
     $observed.steps.Add('Install')
 
     Invoke-Installer /i $candidate '02-upgrade'
     Assert-Installed "$candidateVersion.1"
-    if (!(Test-Path -LiteralPath (Join-Path $registration $candidateCode))) {
+    if (!(Test-Registration $candidateCode)) {
         throw 'O MSI atualizado não foi registrado para o usuário de teste.'
     }
-    if (Test-Path -LiteralPath (Join-Path $registration $baselineCode)) {
+    if (Test-Registration $baselineCode) {
         throw 'A versão anterior continua registrada após atualizar.'
     }
     $observed.steps.Add('Upgrade')
 
     Invoke-Installer /x $candidate '03-uninstall'
     if ((Test-Path -LiteralPath (Join-Path $installDir 'CemgSpec.exe')) -or (Test-Path -LiteralPath $shortcut) -or
-        (Test-Path -LiteralPath (Join-Path $registration $candidateCode))) {
+        (Test-Registration $candidateCode)) {
         throw 'A desinstalação deixou o executável, o atalho ou o produto registrado.'
     }
     $observed.steps.Add('Uninstall')
@@ -108,7 +114,7 @@ try {
     if (!$observed.result) { $observed.result = 'FAILED' }
     $observed | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $evidence 'result.json') -Encoding utf8
     foreach ($product in @(@($candidateCode, $candidate), @($baselineCode, $baseline))) {
-        if (Test-Path -LiteralPath (Join-Path $registration $product[0])) {
+        if (Test-Registration $product[0]) {
             Invoke-Installer /x $product[1] "cleanup-$($product[0])"
         }
     }

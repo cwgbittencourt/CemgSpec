@@ -8,7 +8,7 @@
 
 ## Overview
 
-**Current version: 1.2.0 · Build 1** — Windows file version `1.2.0.1`. The application displays this identity in the sidebar footer and on the About page.
+**Current version: 1.2.1 · Build 1** — Windows file version `1.2.1.1`. The application displays this identity in the sidebar footer and on the About page.
 
 **CemgSpec** is a desktop application for **Windows 10/11 x64**. It reviews Spec Kit artifacts, traces requirements (`FR`, `NFR`, `RF`, `RNF`), and shows delivery readiness from engineering and business perspectives. It opens the audited project in read-only mode and exports reports to a separate directory.
 
